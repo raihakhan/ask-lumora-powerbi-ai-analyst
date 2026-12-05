@@ -47,6 +47,14 @@ Each question costs about $0.001 and takes 35 to 45 seconds. Details, errors fix
 
 **Agent building:** the agent also added a new measure (`Repeat Customer Rate %`) in write mode. Its value matched the source data exactly (29.64% overall, 29.82% US, 29.32% UK), and Microsoft's audit log shows it made no other change.
 
+## Chat page
+
+A ChatGPT-style page next to the dashboard: type a question, get an answer from the live Power BI model, with the measure, dates, number of queries, time and cost shown. It remembers the conversation, so follow-ups like "now only the UK" keep the earlier dates; **New chat** starts over.
+
+Start it with `start-chat.cmd` (Power BI Desktop open with the model), then open http://localhost:8010. Code: [web/server.py](web/server.py), [web/static/index.html](web/static/index.html).
+
+The left side shows dashboard screenshots, because embedding the live report needs Power BI Embedded or Publish to web. The 98.8% accuracy was measured on single questions; follow-up questions work in testing but have not been through the full test.
+
 ## Files
 
 | Path | What |
@@ -56,6 +64,7 @@ Each question costs about $0.001 and takes 35 to 45 seconds. Details, errors fix
 | `tools/make_ai_ready.py` | The model changes |
 | `tests/` | Test set generator, answer keys, scoring |
 | `results/<setup>_r<run>-<set>/` | Every answer (`answers.json`) and its mark (`marks.json`) |
+| `web/` | Chat page (FastAPI server + HTML) |
 | `docs/` | Test set, baseline findings, results per run, summary |
 
 ## Run it
@@ -68,6 +77,7 @@ py -3.10 -m venv .venv
 .venv\Scripts\python agent\ask.py --q "What was revenue in October 2026?" --prompt ai_ready_v2
 .venv\Scripts\python agent\ask.py --set A --run round2_r1 --prompt ai_ready_v2
 .venv\Scripts\python tests\score.py round2_r1 A
+.venv\Scripts\python agentsk.py --chat --prompt ai_ready_v2   # type questions in the terminal
 ```
 
 ## Limits

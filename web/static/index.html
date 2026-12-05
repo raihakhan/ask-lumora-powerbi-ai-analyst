@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora Home · Ask your data</title>
+<style>
+  :root {
+    --teal: #0F4C5C; --teal-soft: #E7F0F2; --orange: #E36414; --ink: #1F2933; --muted: #5B6770;
+    --line: #DDE3E7; --bg: #F5F7F8; --card: #FFFFFF; --user: #0F4C5C; --user-ink: #FFFFFF;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg);
+         display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: var(--teal); color: #fff; }
+  header .logo { width: 30px; height: 30px; border-radius: 8px; background: var(--orange); display: grid; place-items: center; font-weight: 700; }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header .tag { margin-left: auto; font-size: 12px; opacity: .85; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 420px; min-height: 0; }
+
+  /* dashboard */
+  .dash { display: flex; flex-direction: column; min-width: 0; padding: 16px 16px 16px 20px; gap: 10px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tabs button { border: 1px solid var(--line); background: var(--card); color: var(--muted); padding: 7px 14px;
+                 border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; }
+  .tabs button.on { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .shot { flex: 1; min-height: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+          display: grid; place-items: center; padding: 10px; overflow: auto; }
+  .shot img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+  .note { font-size: 12px; color: var(--muted); }
+
+  /* chat */
+  .chat { display: flex; flex-direction: column; min-height: 0; background: var(--card); border-left: 1px solid var(--line); }
+  .chat h2 { margin: 0; padding: 14px 18px; font-size: 15px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+  .newchat { margin-left: auto; border: 1px solid var(--line); background: #fff; color: var(--teal); border-radius: 8px;
+             padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .chat h2 .dot { width: 8px; height: 8px; border-radius: 50%; background: #2E8B57; }
+  .msgs { flex: 1; overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 92%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.5; }
+  .bot { background: var(--teal-soft); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .me { background: var(--user); color: var(--user-ink); align-self: flex-end; border-bottom-right-radius: 4px; }
+  .meta { display: block; margin-top: 6px; font-size: 11px; color: var(--muted); }
+  .err { background: #FDECEA; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { border: 1px solid var(--line); background: #fff; color: var(--teal); border-radius: 999px;
+                  padding: 6px 11px; font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; }
+  .chips button:hover { border-color: var(--teal); }
+  .thinking { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .thinking i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); animation: b 1.2s infinite ease-in-out; }
+  .thinking i:nth-child(2) { animation-delay: .15s; } .thinking i:nth-child(3) { animation-delay: .3s; }
+  @keyframes b { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  form { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
+  textarea { flex: 1; resize: none; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+             font: inherit; font-size: 14px; height: 44px; max-height: 120px; }
+  textarea:focus { outline: 2px solid var(--teal-soft); border-color: var(--teal); }
+  form button { border: 0; background: var(--orange); color: #fff; border-radius: 12px; padding: 0 16px; font: inherit; font-weight: 600; cursor: pointer; }
+  form button:disabled { opacity: .5; cursor: default; }
+  .foot { padding: 0 14px 10px; font-size: 11px; color: var(--muted); }
+  ul.ans { margin: 4px 0; padding-left: 18px; }
+
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; grid-template-rows: auto minmax(480px, 1fr); }
+    .dash { padding: 12px 16px; } .shot { max-height: 320px; }
+    .chat { border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">L</div>
+  <h1>Lumora Home · Profit Dashboard</h1>
+  <span class="tag">Demo with synthetic data</span>
+</header>
+<main>
+  <section class="dash">
+    <div class="tabs" id="tabs"></div>
+    <div class="shot"><img id="shot" alt="Dashboard page"></div>
+    <div class="note">Dashboard pages from the Power BI report. The chat on the right queries the same Power BI model live.</div>
+  </section>
+
+  <section class="chat">
+    <h2><span class="dot"></span>Chat about your data<button id="newchat" type="button" class="newchat">New chat</button></h2>
+    <div class="msgs" id="msgs">
+      <div class="msg bot">Hi! Ask me anything about Lumora Home's sales, profit, marketing, products or customers (May 2025 to October 2026). I answer from the Power BI model and tell you which measure and dates I used.
+        <div class="chips" id="chips" style="margin-top:10px"></div>
+      </div>
+    </div>
+    <form id="form">
+      <textarea id="q" placeholder="Ask a question about the data…" maxlength="500"></textarea>
+      <button id="send" type="submit">Ask</button>
+    </form>
+    <div class="foot">Read-only: the assistant cannot change the data. It remembers this conversation; press New chat to start over.</div>
+  </section>
+</main>
+
+<script>
+const PAGES = [
+  ["Executive summary", "1-executive-summary"], ["Marketing", "2-marketing"],
+  ["Products", "3-products"], ["Customers", "4-customers"],
+];
+const EXAMPLES = [
+  "How did we do last month?",
+  "Which campaigns lose money on ads?",
+  "What is the return rate for Small Furniture?",
+  "Who is our best customer?",
+  "Why did UK revenue rise in Q3 2026?",
+];
+const tabs = document.getElementById("tabs"), shot = document.getElementById("shot");
+PAGES.forEach(([name, file], i) => {
+  const b = document.createElement("button");
+  b.textContent = name;
+  b.onclick = () => { [...tabs.children].forEach(x => x.classList.remove("on")); b.classList.add("on");
+                      shot.src = `/static/img/${file}.webp`; shot.alt = name + " page"; };
+  tabs.appendChild(b);
+  if (i === 0) b.click();
+});
+
+const msgs = document.getElementById("msgs"), q = document.getElementById("q"),
+      send = document.getElementById("send"), form = document.getElementById("form");
+const chips = document.getElementById("chips");
+let welcome = "";
+let history = [];  // earlier turns, sent with each question so follow-ups work
+document.getElementById("newchat").onclick = () => {
+  if (send.disabled) return;
+  history = []; msgs.innerHTML = welcome; bindChips();
+};
+function bindChips() {
+  const c = document.getElementById("chips"); c.innerHTML = "";
+  EXAMPLES.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+                          b.onclick = () => askQuestion(t); c.appendChild(b); });
+}
+welcome = msgs.innerHTML;  // greeting without chip buttons; bindChips adds them
+bindChips();
+
+function esc(s) { return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function render(md) {
+  // small, safe markdown: escape first, then bold, bullets and line breaks
+  const lines = esc(md).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").split(/\n/);
+  let html = "", inList = false;
+  for (const line of lines) {
+    const m = line.match(/^\s*(?:[-•]|\d+\.)\s+(.*)/);
+    if (m) { if (!inList) { html += '<ul class="ans">'; inList = true; } html += `<li>${m[1]}</li>`; continue; }
+    if (inList) { html += "</ul>"; inList = false; }
+    html += line.trim() ? line + "<br>" : "<br>";
+  }
+  if (inList) html += "</ul>";
+  return html.replace(/(<br>)+$/, "");
+}
+function add(cls, html) {
+  const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html;
+  msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
+}
+
+async function askQuestion(text) {
+  text = text.trim(); if (!text || send.disabled) return;
+  add("me", esc(text)); q.value = ""; send.disabled = true;
+  const t0 = Date.now();
+  const wait = add("bot", '<span class="thinking"><i></i><i></i><i></i> <span id="tt">Querying the Power BI model… 0s</span></span>');
+  const timer = setInterval(() => { const el = wait.querySelector("#tt");
+    if (el) el.textContent = `Querying the Power BI model… ${Math.round((Date.now() - t0) / 1000)}s`; }, 1000);
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+                                        body: JSON.stringify({ question: text, history }) });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || "Something went wrong.");
+    history.push({ role: "user", content: text }, { role: "assistant", content: data.answer });
+    wait.innerHTML = render(data.answer) +
+      `<span class="meta">${data.queries} model queries · ${data.seconds}s · $${data.cost_usd.toFixed(4)}</span>`;
+  } catch (e) {
+    wait.classList.add("err");
+    wait.innerHTML = "Sorry, I couldn't get an answer: " + esc(e.message) + " Is Power BI Desktop open with the Lumora model?";
+  } finally {
+    clearInterval(timer); send.disabled = false; q.focus(); msgs.scrollTop = msgs.scrollHeight;
+  }
+}
+form.onsubmit = e => { e.preventDefault(); askQuestion(q.value); };
+q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); askQuestion(q.value); } });
+</script>
+</body>
+</html>

@@ -13,3 +13,4 @@ results/*/run.log
 # Power BI local files
 pbip/**/.pbi/localSettings.json
 pbip/**/.pbi/cache.abf
+results/web-chat-log.jsonl

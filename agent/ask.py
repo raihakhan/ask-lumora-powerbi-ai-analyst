@@ -106,8 +106,10 @@ def tool_text(result):
     return text[:MAX_TOOL_TEXT] + ("\n...[cut]" if len(text) > MAX_TOOL_TEXT else "")
 
 
-async def ask_one(session, client, tools, system, question):
-    items = [{"role": "user", "content": question}]
+async def ask_one(session, client, tools, system, question, history=None):
+    """history: earlier turns of a chat, [{"role": "user"|"assistant", "content": text}, ...] (chat page only)."""
+    items = [{"role": h["role"], "content": h["content"]} for h in (history or [])]
+    items.append({"role": "user", "content": question})
     calls, usage = [], {"in": 0, "cached": 0, "out": 0}
     for _ in range(MAX_ROUNDS):
         r = client.responses.create(model=MODEL, instructions=system, input=items, tools=tools,
@@ -150,6 +152,7 @@ async def main():
     ap.add_argument("--prompt", default="baseline", help="which system prompt to use")
     ap.add_argument("--run", default="baseline", help="results folder label")
     ap.add_argument("--write", action="store_true", help="allow model changes (step 7 only)")
+    ap.add_argument("--chat", action="store_true", help="type questions one by one")
     a = ap.parse_args()
 
     env = dict(os.environ)
@@ -162,7 +165,8 @@ async def main():
     log_dir.mkdir(parents=True, exist_ok=True)
     server = StdioServerParameters(command="npx.cmd", args=[
         "-y", MCP_PACKAGE, "--readwrite" if a.write else "--readonly", f"--audit-log-path={log_dir}"], env=env)
-    async with stdio_client(server) as (read, write):
+    errlog = open(log_dir / "server.log", "a", encoding="utf-8") if a.chat else sys.stderr  # keep chat screen clean
+    async with stdio_client(server, errlog=errlog) as (read, write):
         async with ClientSession(read, write) as session:
             await session.initialize()
             listed = (await session.list_tools()).tools
@@ -175,6 +179,21 @@ async def main():
                      for t in listed if t.name in ALLOWED_TOOLS]
             client = OpenAI(api_key=openai_key())
             system = SYSTEM_PROMPTS[a.prompt] + f"\nThe model is the file '{PBI_FILE}' open in Power BI Desktop."
+
+            if a.chat:
+                print("\nAsk Lumora is ready. Type a business question and press Enter (empty line to quit).\n")
+                while True:
+                    try:
+                        question = input("You: ").strip()
+                    except EOFError:
+                        break
+                    if not question:
+                        break
+                    print("   (thinking... about 30-45 seconds)")
+                    t0 = time.time()
+                    answer, calls, usage = await ask_one(session, client, tools, system, question)
+                    print(f"\nAsk Lumora: {answer}\n   [{len(calls)} model queries, {time.time() - t0:.0f}s, ${cost(usage):.4f}]\n")
+                return
 
             questions = ([{"id": "Q", "question": a.q}] if a.q else
                          json.loads((ROOT / "tests" / f"questions_{a.set}.json").read_text(encoding="utf-8")))
