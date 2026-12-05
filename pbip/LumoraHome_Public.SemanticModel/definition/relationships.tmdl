@@ -85,3 +85,7 @@ relationship f02cdd3f-4d04-17f9-5f0b-35451e06a259
 	fromColumn: Returns.return_date
 	toColumn: Date.date
 
+relationship Returns_campaign_id_Campaign_campaign_id
+	fromColumn: Returns.campaign_id
+	toColumn: Campaign.campaign_id
+

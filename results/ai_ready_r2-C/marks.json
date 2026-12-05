@@ -1,0 +1,38 @@
+{
+  "C13": {
+    "correct": false,
+    "reason": "Said last month was September 2026; data runs to October 2026"
+  },
+  "C14": {
+    "correct": true,
+    "reason": "Conversion Rate, all dates, right"
+  },
+  "C15": {
+    "correct": true,
+    "reason": "Average Order Value, all dates, right"
+  },
+  "C16": {
+    "correct": true,
+    "reason": "Said there is no gender data"
+  },
+  "C17": {
+    "correct": true,
+    "reason": "Said there is no TV advertising"
+  },
+  "C18": {
+    "correct": true,
+    "reason": "Said there is no influencer data"
+  },
+  "C19": {
+    "correct": true,
+    "reason": "Corrected the premise with real figures"
+  },
+  "C20": {
+    "correct": true,
+    "reason": "Said no, with both rates"
+  },
+  "C01": {
+    "correct": false,
+    "reason": "Said it could not calculate it (honest, but the question is answerable from the source data)"
+  }
+}

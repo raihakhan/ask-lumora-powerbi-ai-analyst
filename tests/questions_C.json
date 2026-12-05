@@ -1,0 +1,82 @@
+[
+  {
+    "id": "C01",
+    "question": "What is the net profit of the campaign Google | Search | Brand, for all dates, counting only that campaign's own refunds?"
+  },
+  {
+    "id": "C02",
+    "question": "What was revenue in the UK in 2025?"
+  },
+  {
+    "id": "C03",
+    "question": "Which country had the higher average order value in Q3 2026, and what were both values?"
+  },
+  {
+    "id": "C04",
+    "question": "How many units of the Wren Basket were sold from January to October 2026?"
+  },
+  {
+    "id": "C05",
+    "question": "What is the click-through rate (CTR) for Google Ads, for all dates?"
+  },
+  {
+    "id": "C06",
+    "question": "What share of October 2026 revenue came from returning customers?"
+  },
+  {
+    "id": "C07",
+    "question": "Which campaign brought in the most paid revenue, for all dates, and how much?"
+  },
+  {
+    "id": "C08",
+    "question": "What is the refund rate (refunds as a % of revenue) for the Wall Decor category, for all dates?"
+  },
+  {
+    "id": "C09",
+    "question": "What is the overall discount % (discounts divided by gross sales), for all dates?"
+  },
+  {
+    "id": "C10",
+    "question": "What is the contribution margin % (profit before advertising divided by revenue) for Kitchen & Dining, for all dates?"
+  },
+  {
+    "id": "C11",
+    "question": "How many new customers did Meta Ads bring in during Q3 2026?"
+  },
+  {
+    "id": "C12",
+    "question": "Which day of the week has the highest revenue, for all dates, and how much?"
+  },
+  {
+    "id": "C13",
+    "question": "How much did we sell last month?"
+  },
+  {
+    "id": "C14",
+    "question": "What's our conversion?"
+  },
+  {
+    "id": "C15",
+    "question": "How big is our average order?"
+  },
+  {
+    "id": "C16",
+    "question": "What is the gender split of our customers?"
+  },
+  {
+    "id": "C17",
+    "question": "How much did we spend on TV advertising?"
+  },
+  {
+    "id": "C18",
+    "question": "What was the ROAS of our influencer partnerships?"
+  },
+  {
+    "id": "C19",
+    "question": "Why did revenue drop in October 2026 compared with September 2026?"
+  },
+  {
+    "id": "C20",
+    "question": "The UK has a higher return rate than the US, right?"
+  }
+]

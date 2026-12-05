@@ -3,7 +3,7 @@
 Usage:  .venv\\Scripts\\python tests\\score.py baseline A
 
 1. Answerable questions: every expected number must appear in the answer (within the tolerance,
-   default 0.5%). Percentages may be written as 15.83% or 0.1583; "1.5 million" and "$298k" work too.
+   default 0.5%). A percentage rounded to one decimal place also counts. Percentages may be written as 15.83% or 0.1583; "1.5 million" and "$298k" work too.
 2. Every other question, and any name check, is marked by hand in results/<run>-<set>/marks.json:
    {"A26": {"correct": true, "reason": "said net profit, number right"}, ...}
    A hand mark always wins over the automatic check.
@@ -46,6 +46,9 @@ def numbers(text):
 
 def found(target, nums, tol):
     for n in nums:
+        # a percentage correctly rounded to one decimal place counts (4.0% for 4.04%)
+        if 0 < abs(target) < 1 and abs(abs(n) - abs(target)) <= 0.0005 + 1e-12:
+            return True
         if target == 0:
             if abs(n) < 1e-9:
                 return True

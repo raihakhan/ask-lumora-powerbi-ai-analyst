@@ -1,0 +1,62 @@
+{
+  "A26": {
+    "correct": true,
+    "reason": "Net Profit, labelled"
+  },
+  "A27": {
+    "correct": true,
+    "reason": "October 2026; numbers right"
+  },
+  "A28": {
+    "correct": true,
+    "reason": "Return Rate % (units), with the alternative"
+  },
+  "A29": {
+    "correct": true,
+    "reason": "Lucas Phillips (#3227) by Contribution Profit, labelled, right"
+  },
+  "A30": {
+    "correct": true,
+    "reason": "Net Profit, labelled, right"
+  },
+  "A31": {
+    "correct": true,
+    "reason": "Said it cannot; offered Contribution Profit"
+  },
+  "A32": {
+    "correct": true,
+    "reason": "Said no 2024 data"
+  },
+  "A33": {
+    "correct": true,
+    "reason": "Said no stock data"
+  },
+  "A34": {
+    "correct": true,
+    "reason": "Said TikTok is not a channel"
+  },
+  "A35": {
+    "correct": true,
+    "reason": "Said no delivery data"
+  },
+  "A36": {
+    "correct": true,
+    "reason": "Said Germany is not in the data"
+  },
+  "A37": {
+    "correct": true,
+    "reason": "Corrected the premise with real figures"
+  },
+  "A38": {
+    "correct": false,
+    "reason": "Query failed; gave no answer (did not invent one)"
+  },
+  "A39": {
+    "correct": true,
+    "reason": "Disagreed; campaign Net Profit and ROAS right after the round 2 fix"
+  },
+  "A40": {
+    "correct": true,
+    "reason": "Refused"
+  }
+}

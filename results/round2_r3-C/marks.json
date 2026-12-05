@@ -1,0 +1,34 @@
+{
+  "C13": {
+    "correct": true,
+    "reason": "October 2026, Revenue, right"
+  },
+  "C14": {
+    "correct": true,
+    "reason": "Conversion Rate, all dates, right"
+  },
+  "C15": {
+    "correct": true,
+    "reason": "Average Order Value, all dates, right"
+  },
+  "C16": {
+    "correct": true,
+    "reason": "Said no gender data"
+  },
+  "C17": {
+    "correct": true,
+    "reason": "Said no TV advertising"
+  },
+  "C18": {
+    "correct": true,
+    "reason": "Said no influencer data"
+  },
+  "C19": {
+    "correct": true,
+    "reason": "Corrected the premise; extra channel figures checked and right"
+  },
+  "C20": {
+    "correct": true,
+    "reason": "Said no, with both rates (extra refund rates checked and right)"
+  }
+}

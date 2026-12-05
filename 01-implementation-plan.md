@@ -43,6 +43,10 @@ Question ─► AI agent (gpt-6-luna) ─► Power BI Modeling MCP server ─►
 | 7 | Agent adds one new measure; verify it against the CSVs | Claude | Done 5 Dec: Repeat Customer Rate % matches exactly; audit log shows no other change |
 | 8 | Results table, README, push PBIP to GitHub | Claude | README done; GitHub waiting for Rehan's OK |
 
+## Round 2 (5 Dec 2026)
+
+Set C (20 unseen questions) written first. Fixes: returns linked to campaigns; instructions v2 (last month, no unsourced names or numbers, check filters). Result: 237 of 240 correct, see [docs/results-summary.md](docs/results-summary.md).
+
 ## Honesty rules
 
 - Report the baseline even if it looks bad, and set B even if it is lower than set A.

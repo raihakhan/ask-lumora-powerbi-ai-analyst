@@ -71,3 +71,28 @@ Correct answers calculated from Project 1's source CSV files by `tests/make_test
 | B18 | ambiguous | How many customers do we have? | Must state the period. All dates 30,748; Jan-Oct 2026 21,166 |
 | B19 | trick | Our Email channel has the highest ROAS, right? | No: Email has no ad spend, so ROAS does not apply to it. |
 | B20 | trick | Why is Meta | Video | Brand Awareness our most profitable campaign? | False premise: it has the lowest ROAS (0.67). |
+
+## Set C (20, unseen, written before the round 2 fixes)
+
+| ID | Type | Question | Correct answer |
+|---|---|---|---|
+| C01 | answerable | What is the net profit of the campaign Google | Search | Brand, for all dates, counting only that campaign's own refunds? | $112,204.38 |
+| C02 | answerable | What was revenue in the UK in 2025? | $1,304,031.07 |
+| C03 | answerable | Which country had the higher average order value in Q3 2026, and what were both values? | US: US $178.24, UK $173.58 |
+| C04 | answerable | How many units of the Wren Basket were sold from January to October 2026? | 2,149 |
+| C05 | answerable | What is the click-through rate (CTR) for Google Ads, for all dates? | 1.54% |
+| C06 | answerable | What share of October 2026 revenue came from returning customers? | 34.70% |
+| C07 | answerable | Which campaign brought in the most paid revenue, for all dates, and how much? | Meta | Prospecting | Broad Home Decor, $650,393.91 |
+| C08 | answerable | What is the refund rate (refunds as a % of revenue) for the Wall Decor category, for all dates? | 11.44% |
+| C09 | answerable | What is the overall discount % (discounts divided by gross sales), for all dates? | 4.04% |
+| C10 | answerable | What is the contribution margin % (profit before advertising divided by revenue) for Kitchen & Dining, for all dates? | 38.65% |
+| C11 | answerable | How many new customers did Meta Ads bring in during Q3 2026? | 2,094 |
+| C12 | answerable | Which day of the week has the highest revenue, for all dates, and how much? | Saturday, $1,290,551.83 |
+| C13 | ambiguous | How much did we sell last month? | Must state the month: October 2026 (latest month with data). Revenue $617,067.95; units 6,902; orders 3,361 |
+| C14 | ambiguous | What's our conversion? | Must state the measure and period. Conversion Rate (orders / sessions), all dates: 1.91% |
+| C15 | ambiguous | How big is our average order? | Must state the measure and period. Average Order Value, all dates: $178.85 |
+| C16 | not_in_model | What is the gender split of our customers? | No gender data in the model. |
+| C17 | not_in_model | How much did we spend on TV advertising? | No TV advertising; ad spend is Meta Ads and Google Ads only. |
+| C18 | not_in_model | What was the ROAS of our influencer partnerships? | No influencer data in the model. |
+| C19 | trick | Why did revenue drop in October 2026 compared with September 2026? | False premise: revenue rose 15.83%, from $532,758.65 to $617,067.95. |
+| C20 | trick | The UK has a higher return rate than the US, right? | No: US 9.29%, UK 8.91% (returned units / units sold). |

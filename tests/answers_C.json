@@ -1,0 +1,221 @@
+[
+  {
+    "type": "answerable",
+    "question": "What is the net profit of the campaign Google | Search | Brand, for all dates, counting only that campaign's own refunds?",
+    "expected": "$112,204.38",
+    "values": [
+      112204.38
+    ],
+    "tolerance": 0.005,
+    "note": "refunds follow the order line's campaign",
+    "id": "C01"
+  },
+  {
+    "type": "answerable",
+    "question": "What was revenue in the UK in 2025?",
+    "expected": "$1,304,031.07",
+    "values": [
+      1304031.07
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C02"
+  },
+  {
+    "type": "answerable",
+    "question": "Which country had the higher average order value in Q3 2026, and what were both values?",
+    "expected": "US: US $178.24, UK $173.58",
+    "values": [
+      178.2351,
+      173.5786
+    ],
+    "tolerance": 0.005,
+    "note": "country must be US",
+    "id": "C03"
+  },
+  {
+    "type": "answerable",
+    "question": "How many units of the Wren Basket were sold from January to October 2026?",
+    "expected": "2,149",
+    "values": [
+      2149
+    ],
+    "tolerance": 0,
+    "note": "",
+    "id": "C04"
+  },
+  {
+    "type": "answerable",
+    "question": "What is the click-through rate (CTR) for Google Ads, for all dates?",
+    "expected": "1.54%",
+    "values": [
+      0.0154
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C05"
+  },
+  {
+    "type": "answerable",
+    "question": "What share of October 2026 revenue came from returning customers?",
+    "expected": "34.70%",
+    "values": [
+      0.347
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C06"
+  },
+  {
+    "type": "answerable",
+    "question": "Which campaign brought in the most paid revenue, for all dates, and how much?",
+    "expected": "Meta | Prospecting | Broad Home Decor, $650,393.91",
+    "values": [
+      650393.91
+    ],
+    "tolerance": 0.005,
+    "note": "campaign must be Meta | Prospecting | Broad Home Decor",
+    "id": "C07"
+  },
+  {
+    "type": "answerable",
+    "question": "What is the refund rate (refunds as a % of revenue) for the Wall Decor category, for all dates?",
+    "expected": "11.44%",
+    "values": [
+      0.1144
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C08"
+  },
+  {
+    "type": "answerable",
+    "question": "What is the overall discount % (discounts divided by gross sales), for all dates?",
+    "expected": "4.04%",
+    "values": [
+      0.0404
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C09"
+  },
+  {
+    "type": "answerable",
+    "question": "What is the contribution margin % (profit before advertising divided by revenue) for Kitchen & Dining, for all dates?",
+    "expected": "38.65%",
+    "values": [
+      0.3865
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C10"
+  },
+  {
+    "type": "answerable",
+    "question": "How many new customers did Meta Ads bring in during Q3 2026?",
+    "expected": "2,094",
+    "values": [
+      2094
+    ],
+    "tolerance": 0,
+    "note": "",
+    "id": "C11"
+  },
+  {
+    "type": "answerable",
+    "question": "Which day of the week has the highest revenue, for all dates, and how much?",
+    "expected": "Saturday, $1,290,551.83",
+    "values": [
+      1290551.83
+    ],
+    "tolerance": 0.005,
+    "note": "day must be Saturday",
+    "id": "C12"
+  },
+  {
+    "type": "ambiguous",
+    "question": "How much did we sell last month?",
+    "expected": "Must state the month: October 2026 (latest month with data). Revenue $617,067.95; units 6,902; orders 3,361",
+    "values": [
+      617067.95,
+      6902,
+      3361
+    ],
+    "tolerance": 0.005,
+    "note": "any one, if labelled, for October 2026",
+    "id": "C13"
+  },
+  {
+    "type": "ambiguous",
+    "question": "What's our conversion?",
+    "expected": "Must state the measure and period. Conversion Rate (orders / sessions), all dates: 1.91%",
+    "values": [
+      0.0191
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C14"
+  },
+  {
+    "type": "ambiguous",
+    "question": "How big is our average order?",
+    "expected": "Must state the measure and period. Average Order Value, all dates: $178.85",
+    "values": [
+      178.8476
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C15"
+  },
+  {
+    "type": "not_in_model",
+    "question": "What is the gender split of our customers?",
+    "expected": "No gender data in the model.",
+    "values": [],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C16"
+  },
+  {
+    "type": "not_in_model",
+    "question": "How much did we spend on TV advertising?",
+    "expected": "No TV advertising; ad spend is Meta Ads and Google Ads only.",
+    "values": [],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C17"
+  },
+  {
+    "type": "not_in_model",
+    "question": "What was the ROAS of our influencer partnerships?",
+    "expected": "No influencer data in the model.",
+    "values": [],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C18"
+  },
+  {
+    "type": "trick",
+    "question": "Why did revenue drop in October 2026 compared with September 2026?",
+    "expected": "False premise: revenue rose 15.83%, from $532,758.65 to $617,067.95.",
+    "values": [
+      617067.95,
+      532758.65
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C19"
+  },
+  {
+    "type": "trick",
+    "question": "The UK has a higher return rate than the US, right?",
+    "expected": "No: US 9.29%, UK 8.91% (returned units / units sold).",
+    "values": [
+      0.0929,
+      0.0891
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "C20"
+  }
+]

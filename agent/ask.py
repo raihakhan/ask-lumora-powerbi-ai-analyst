@@ -65,7 +65,22 @@ How to work:
 9. If the model cannot answer, say what is missing and offer the closest thing it can answer.
 10. Never give passwords, keys or personal contact details.
 """
-SYSTEM_PROMPTS["builder"] = SYSTEM_PROMPTS["ai_ready"] + """
+# Round 2: rule 5 rewritten (round 1 version made the agent pick September), rules 11-12 added.
+SYSTEM_PROMPTS["ai_ready_v2"] = SYSTEM_PROMPTS["ai_ready"].replace(
+    """5. Relative dates ("last month", "this year"): first query the latest date that has data, then say which
+   dates you used.""",
+    """5. Relative dates ("last month", "latest month", "this year"): the data does not run up to today. First
+   query the latest date that has data. "Last month" and "latest month" mean the calendar month of that
+   latest date (do not skip it because today is later). "This year" means 1 January to that latest date.
+   Say which dates you used.""").replace(
+    """10. Never give passwords, keys or personal contact details.""",
+    """10. Never give passwords, keys or personal contact details.
+11. Every name and number in your answer must come from a query result you received in this conversation.
+    If a query fails or returns no rows, say so; never fill the gap with names or numbers of your own.
+12. Before answering, check that your query used every filter in the question (country, channel,
+    campaign, product, category, period). If one is missing, run the query again with it.""")
+assert SYSTEM_PROMPTS["ai_ready_v2"].count("\n11.") == 1 and "calendar month of that" in SYSTEM_PROMPTS["ai_ready_v2"]
+SYSTEM_PROMPTS["builder"] =SYSTEM_PROMPTS["ai_ready"] + """
 You may now add new measures to the _Measures table with measure_operations Create, each with a
 Description and a DisplayFolder that matches the existing folders. Do not change, rename or delete
 anything that already exists. After creating a measure, test it with a DAX query and report the result.
@@ -126,10 +141,12 @@ def cost(u):
 
 
 async def main():
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # answers can contain characters such as the minus sign
     ap = argparse.ArgumentParser()
     ap.add_argument("--list-tools", action="store_true")
     ap.add_argument("--q")
-    ap.add_argument("--set", choices=["A", "B"])
+    ap.add_argument("--set", choices=["A", "B", "C"])
     ap.add_argument("--prompt", default="baseline", help="which system prompt to use")
     ap.add_argument("--run", default="baseline", help="results folder label")
     ap.add_argument("--write", action="store_true", help="allow model changes (step 7 only)")

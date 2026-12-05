@@ -151,7 +151,7 @@ table _Measures
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
-	/// Final profit after advertising: Contribution Profit - Ad Spend. Blank by design when filtered by product, category or customer, because ad spend cannot be split that way; then say it cannot be calculated and offer Contribution Profit. When someone asks for 'profit' without saying which, give Net Profit and say so.
+	/// Final profit after advertising: Contribution Profit - Ad Spend. Blank by design when filtered by product, category or customer, because ad spend cannot be split that way; then say it cannot be calculated and offer Contribution Profit. When someone asks for 'profit' without saying which, give Net Profit and say so. By campaign, it is the campaign's own revenue minus its own costs and refunds minus its ad spend.
 	measure 'Net Profit' = ```
 			
 			        IF (

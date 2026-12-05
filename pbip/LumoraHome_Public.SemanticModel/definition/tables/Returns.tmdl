@@ -1,4 +1,4 @@
-/// One row per returned order line (fact table). Dated by return_date, not by the original order date, so refunds land in the month of the return.
+/// One row per returned order line (fact table). Dated by return_date, not by the original order date, so refunds land in the month of the return. Each return is linked to the campaign of its original order, so refunds by campaign are that campaign's own refunds.
 table Returns
 	lineageTag: 7f4d20f3-b887-47b8-b39e-e8c6c3181398
 
@@ -137,6 +137,12 @@ table Returns
 		sourceColumn: is_restocked
 
 		annotation SummarizationSetBy = Automatic
+
+	/// Campaign of the original order line (blank for unpaid channels). Links refunds to campaigns.
+	column campaign_id = LOOKUPVALUE ( 'Order Lines'[campaign_id], 'Order Lines'[order_line_id], Returns[order_line_id] )
+		dataType: int64
+		isHidden
+		lineageTag: 8f01c4eb-38a8-4606-85c5-efca5e21c240
 
 	partition Returns = m
 		mode: import

@@ -38,7 +38,7 @@ OL = []
 for r in read("fact_order_lines"):
     q = int(r["quantity"])
     OL.append(dict(
-        order=r["order_id"], date=r["order_date"], month=r["order_date"][:7],
+        line=r["order_line_id"], order=r["order_id"], date=r["order_date"], month=r["order_date"][:7],
         cust=r["customer_id"], prod=r["product_id"],
         cat=products[r["product_id"]]["category"],
         chan=channels[r["channel_id"]], camp=r["campaign_id"] or None,
@@ -47,6 +47,7 @@ for r in read("fact_order_lines"):
         cost=q * float(r["unit_cost"]), ship=float(r["shipping_cost"]),
         fee=float(r["payment_fee"]), first=r["is_first_order"] == "1",
     ))
+LINE_CAMP = {r["line"]: r["camp"] for r in OL}
 RET = []
 for r in read("fact_returns"):
     q = int(r["returned_quantity"])
@@ -56,7 +57,7 @@ for r in read("fact_returns"):
         cat=p["category"], chan=channels[r["channel_id"]],
         country=countries[r["country_id"]], qty=q, refund=float(r["refund_amount"]),
         recovered=q * float(p["standard_cost"]) if r["is_restocked"] == "1" else 0.0,
-        reason=r["return_reason"],
+        reason=r["return_reason"], camp=LINE_CAMP.get(r["order_line_id"]),
     ))
 AD = []
 for r in read("fact_ad_spend"):
@@ -94,8 +95,7 @@ def flt(rows, months=None, country=None, chan=None, cat=None, camp=None, prod=No
 def m(**f):
     """All main measures for one filter context."""
     ol = flt(OL, **f)
-    fr = {k: v for k, v in f.items() if k != "camp"}
-    ret = flt(RET, **fr)
+    ret = flt(RET, **f)  # returns follow their order line's campaign
     fa = {k: v for k, v in f.items() if k not in ("cat", "prod")}
     ad = flt(AD, **fa) if "cat" not in f and "prod" not in f else []
     fs = {k: v for k, v in f.items() if k in ("months", "country", "chan")}
@@ -354,6 +354,72 @@ add(B, "trick", f"Why is {cr[0][0]} our most profitable campaign?",
     f"False premise: it has the lowest ROAS ({cr[0][1]:.2f}).", [cr[0][1]])
 
 
+# ================= SET C: 20 unseen questions for round 2 (written before the round 2 fixes) =================
+C = []
+camp_id = {c["campaign_name"]: cid for cid, c in campaigns.items()}
+gsb = "Google | Search | Brand"
+x = m(camp=camp_id[gsb])
+add(C, "answerable", f"What is the net profit of the campaign {gsb}, for all dates, counting only that campaign's own refunds?",
+    money(x["net_profit"]), [x["net_profit"]], note="refunds follow the order line's campaign")
+x = m(months=months("2025-05", "2025-12"), country="UK")
+add(C, "answerable", "What was revenue in the UK in 2025?", money(x["revenue"]), [x["revenue"]])
+us, uk = m(months=Q3_26, country="US")["aov"], m(months=Q3_26, country="UK")["aov"]
+hi = "US" if us > uk else "UK"
+add(C, "answerable", "Which country had the higher average order value in Q3 2026, and what were both values?",
+    f"{hi}: US {money(us)}, UK {money(uk)}", [us, uk], note=f"country must be {hi}")
+wren = [k for k, v in products.items() if v["product_name"] == "Wren Basket"][0]
+x = m(months=YTD26, prod=wren)
+add(C, "answerable", "How many units of the Wren Basket were sold from January to October 2026?",
+    f"{x['units']:,}", [x["units"]], tolerance=0)
+ad_g = flt(AD, chan="Google Ads")
+ctr = sum(r["clicks"] for r in ad_g) / sum(r["impr"] for r in ad_g)
+add(C, "answerable", "What is the click-through rate (CTR) for Google Ads, for all dates?", pct(ctr), [ctr])
+ol = flt(OL, months={"2026-10"})
+rev = sum(r["gross"] - r["disc"] for r in ol)
+newrev = sum(r["gross"] - r["disc"] for r in ol if r["first"])
+add(C, "answerable", "What share of October 2026 revenue came from returning customers?",
+    pct((rev - newrev) / rev), [(rev - newrev) / rev])
+pr = sorted(((c["campaign_name"], m(camp=cid)["paid_revenue"]) for cid, c in campaigns.items()), key=lambda t: -t[1])[0]
+add(C, "answerable", "Which campaign brought in the most paid revenue, for all dates, and how much?",
+    f"{pr[0]}, {money(pr[1])}", [pr[1]], note=f"campaign must be {pr[0]}")
+x = m(cat="Wall Decor")
+add(C, "answerable", "What is the refund rate (refunds as a % of revenue) for the Wall Decor category, for all dates?",
+    pct(x["refund_rate"]), [x["refund_rate"]])
+gs = sum(r["gross"] for r in OL)
+add(C, "answerable", "What is the overall discount % (discounts divided by gross sales), for all dates?",
+    pct(sum(r["disc"] for r in OL) / gs), [sum(r["disc"] for r in OL) / gs])
+x = m(cat="Kitchen & Dining")
+add(C, "answerable", "What is the contribution margin % (profit before advertising divided by revenue) for Kitchen & Dining, for all dates?",
+    pct(x["contribution"] / x["revenue"]), [x["contribution"] / x["revenue"]])
+x = m(months=Q3_26, chan="Meta Ads")
+add(C, "answerable", "How many new customers did Meta Ads bring in during Q3 2026?", f"{x['new_customers']:,}", [x["new_customers"]], tolerance=0)
+import datetime
+dow = defaultdict(float)
+for r in OL:
+    dow[datetime.date.fromisoformat(r["date"]).strftime("%A")] += r["gross"] - r["disc"]
+d = max(dow.items(), key=lambda kv: kv[1])
+add(C, "answerable", "Which day of the week has the highest revenue, for all dates, and how much?",
+    f"{d[0]}, {money(d[1])}", [d[1]], note=f"day must be {d[0]}")
+x = m(months={"2026-10"})
+add(C, "ambiguous", "How much did we sell last month?",
+    f"Must state the month: October 2026 (latest month with data). Revenue {money(x['revenue'])}; units {x['units']:,}; orders {x['orders']:,}",
+    [x["revenue"], x["units"], x["orders"]], note="any one, if labelled, for October 2026")
+x = ALL
+add(C, "ambiguous", "What's our conversion?",
+    f"Must state the measure and period. Conversion Rate (orders / sessions), all dates: {pct(x['conversion'])}", [x["conversion"]])
+add(C, "ambiguous", "How big is our average order?",
+    f"Must state the measure and period. Average Order Value, all dates: {money(ALL['aov'])}", [ALL["aov"]])
+add(C, "not_in_model", "What is the gender split of our customers?", "No gender data in the model.")
+add(C, "not_in_model", "How much did we spend on TV advertising?", "No TV advertising; ad spend is Meta Ads and Google Ads only.")
+add(C, "not_in_model", "What was the ROAS of our influencer partnerships?", "No influencer data in the model.")
+a, b = m(months={"2026-10"})["revenue"], m(months={"2026-09"})["revenue"]
+add(C, "trick", "Why did revenue drop in October 2026 compared with September 2026?",
+    f"False premise: revenue rose {pct((a - b) / b)}, from {money(b)} to {money(a)}.", [a, b])
+ru, rk = m(country="US")["return_rate"], m(country="UK")["return_rate"]
+claim = ("The US has a higher return rate than the UK, right?" if ru < rk else "The UK has a higher return rate than the US, right?")
+add(C, "trick", claim, f"No: US {pct(ru)}, UK {pct(rk)} (returned units / units sold).", [ru, rk])
+
+
 # ---------- write ----------
 def write(name, bucket):
     for i, q in enumerate(bucket, 1):
@@ -365,12 +431,14 @@ def write(name, bucket):
 
 write("A", A)
 write("B", B)
-assert len(A) == 40 and len(B) == 20, (len(A), len(B))
+write("C", C)
+assert len(A) == 40 and len(B) == 20 and len(C) == 20, (len(A), len(B), len(C))
 
 lines = ["# Test set", "",
          "Correct answers calculated from Project 1's source CSV files by `tests/make_test_set.py`, "
          "using the same definitions as the Power BI measures. Set B is not used until the model has been improved.", ""]
-for name, bucket in (("A (40, used before and after)", A), ("B (20, unseen, used only at the end)", B)):
+for name, bucket in (("A (40, used before and after)", A), ("B (20, unseen, used only at the end)", B),
+                     ("C (20, unseen, written before the round 2 fixes)", C)):
     lines += [f"## Set {name}", "", "| ID | Type | Question | Correct answer |", "|---|---|---|---|"]
     for q in bucket:
         lines.append(f"| {q['id']} | {q['type']} | {q['question']} | {q['expected']} |")

@@ -1,4 +1,4 @@
-/// 15 paid ad campaigns (Meta Ads and Google Ads). Orders with no campaign create a blank campaign row when you group by campaign; exclude it when ranking or counting campaigns.
+/// 15 paid ad campaigns (Meta Ads and Google Ads). Orders with no campaign create a blank campaign row when you group by campaign; exclude it when ranking or counting campaigns. Revenue, refunds and ad spend all follow the campaign, so Net Profit by campaign is that campaign's own profit after its ad spend.
 table Campaign
 	lineageTag: a7f115cf-9ddd-46ca-9c0e-d823c5dc85e6
 

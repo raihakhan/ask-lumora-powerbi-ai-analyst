@@ -1,4 +1,4 @@
-/// Lumora Home: a fictional online home-goods store selling in the US and UK (synthetic demo data). Sales, returns, ad spend and sessions run from 1 May 2025 to 31 Oct 2026. The Date table runs from 1 Jan 2025 to 31 Dec 2026, so dates outside the data range return blank. Answer with the measures in the _Measures table; their descriptions give the business definitions. Blank means no data, not zero. Customer names are not unique: use customer_id or Customer[Customer Label].
+/// Lumora Home: a fictional online home-goods store selling in the US and UK (synthetic demo data). Sales, returns, ad spend and sessions run from 1 May 2025 to 31 Oct 2026. The Date table runs from 1 Jan 2025 to 31 Dec 2026, so dates outside the data range return blank. Answer with the measures in the _Measures table; their descriptions give the business definitions. Blank means no data, not zero. Customer names are not unique: use customer_id or Customer[Customer Label]. The latest month with data is October 2026, a complete month: 'last month' or 'latest month' means October 2026 unless the user gives dates.
 model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "C01",
+    "question": "What is the net profit of the campaign Google | Search | Brand, for all dates, counting only that campaign's own refunds?",
+    "answer": "**Net Profit** for **Google | Search | Brand** across all dates, including that campaign\u2019s own refunds: **$112,204.38**.",
+    "tool_calls": 8,
+    "seconds": 23.7,
+    "cost_usd": 0.00122,
+    "usage": {
+      "in": 50693,
+      "cached": 44906,
+      "out": 376
+    }
+  },
+  {
+    "id": "C02",
+    "question": "What was revenue in the UK in 2025?",
+    "answer": "Revenue in the UK was **$1,304,031** for **1 January\u201331 December 2025**. Measure used: **Revenue** (sales after discounts, before refunds).",
+    "tool_calls": 8,
+    "seconds": 19.2,
+    "cost_usd": 0.00119,
+    "usage": {
+      "in": 50376,
+      "cached": 44710,
+      "out": 344
+    }
+  },
+  {
+    "id": "C03",
+    "question": "Which country had the higher average order value in Q3 2026, and what were both values?",
+    "answer": "The **United States** had the higher **Average Order Value** in Q3 2026 (July 1\u2013September 30): **$178.24**, compared with **$173.58** in the **United Kingdom**.",
+    "tool_calls": 8,
+    "seconds": 21.8,
+    "cost_usd": 0.00128,
+    "usage": {
+      "in": 59600,
+      "cached": 54307,
+      "out": 412
+    }
+  },
+  {
+    "id": "C04",
+    "question": "How many units of the Wren Basket were sold from January to October 2026?",
+    "answer": "**2,149 units** of the Wren Basket were sold from **January 1 through October 31, 2026**, using the **Units Sold** measure.",
+    "tool_calls": 6,
+    "seconds": 15.2,
+    "cost_usd": 0.0009,
+    "usage": {
+      "in": 37760,
+      "cached": 33485,
+      "out": 267
+    }
+  },
+  {
+    "id": "C05",
+    "question": "What is the click-through rate (CTR) for Google Ads, for all dates?",
+    "answer": "Google Ads CTR for all dates was **1.54%**, using the **CTR** measure (clicks \u00f7 impressions).",
+    "tool_calls": 6,
+    "seconds": 19.1,
+    "cost_usd": 0.00099,
+    "usage": {
+      "in": 45161,
+      "cached": 40547,
+      "out": 250
+    }
+  },
+  {
+    "id": "C06",
+    "question": "What share of October 2026 revenue came from returning customers?",
+    "answer": "Returning customers generated **34.7%** of October 2026 revenue: **$214,153.07** of **$617,067.95**. This uses the **Returning Customer Revenue** and **Revenue** measures for **1\u201331 October 2026**.",
+    "tool_calls": 6,
+    "seconds": 16.2,
+    "cost_usd": 0.00097,
+    "usage": {
+      "in": 37884,
+      "cached": 33452,
+      "out": 385
+    }
+  },
+  {
+    "id": "C07",
+    "question": "Which campaign brought in the most paid revenue, for all dates, and how much?",
+    "answer": "**Meta | Prospecting | Broad Home Decor** brought in the most paid revenue: **$650,394** using **Paid Revenue** across all dates.",
+    "tool_calls": 7,
+    "seconds": 18.8,
+    "cost_usd": 0.00105,
+    "usage": {
+      "in": 48590,
+      "cached": 43862,
+      "out": 276
+    }
+  },
+  {
+    "id": "C08",
+    "question": "What is the refund rate (refunds as a % of revenue) for the Wall Decor category, for all dates?",
+    "answer": "**Refund Rate %** was **11.4%** for **Wall Decor, all dates** (refunds \u00f7 revenue).",
+    "tool_calls": 6,
+    "seconds": 20.2,
+    "cost_usd": 0.00087,
+    "usage": {
+      "in": 37687,
+      "cached": 33502,
+      "out": 226
+    }
+  },
+  {
+    "id": "C09",
+    "question": "What is the overall discount % (discounts divided by gross sales), for all dates?",
+    "answer": "Overall **Discount %** was **4.04%** for **all dates**.",
+    "tool_calls": 6,
+    "seconds": 15.4,
+    "cost_usd": 0.00086,
+    "usage": {
+      "in": 37701,
+      "cached": 33473,
+      "out": 196
+    }
+  },
+  {
+    "id": "C10",
+    "question": "What is the contribution margin % (profit before advertising divided by revenue) for Kitchen & Dining, for all dates?",
+    "answer": "Kitchen & Dining\u2019s **Contribution Margin %** (Contribution Profit \u00f7 Revenue) was **38.6%** for all dates in the data.",
+    "tool_calls": 7,
+    "seconds": 18.4,
+    "cost_usd": 0.00105,
+    "usage": {
+      "in": 48676,
+      "cached": 43900,
+      "out": 267
+    }
+  },
+  {
+    "id": "C11",
+    "question": "How many new customers did Meta Ads bring in during Q3 2026?",
+    "answer": "Meta Ads brought in **2,094 new customers** in Q3 2026 (July 1\u2013September 30), using the **Paid New Customers** measure.",
+    "tool_calls": 8,
+    "seconds": 28.2,
+    "cost_usd": 0.00093,
+    "usage": {
+      "in": 59489,
+      "cached": 58264,
+      "out": 449
+    }
+  },
+  {
+    "id": "C12",
+    "question": "Which day of the week has the highest revenue, for all dates, and how much?",
+    "answer": "Saturday had the highest revenue: **$1,290,552**. Measure: **Revenue** (sales after discounts, before refunds), for **all dates with data**.",
+    "tool_calls": 7,
+    "seconds": 18.5,
+    "cost_usd": 0.00113,
+    "usage": {
+      "in": 50273,
+      "cached": 44923,
+      "out": 282
+    }
+  },
+  {
+    "id": "C13",
+    "question": "How much did we sell last month?",
+    "answer": "Sales (Revenue, after discounts and before refunds) totaled **$617,068** in October 2026.",
+    "tool_calls": 7,
+    "seconds": 16.7,
+    "cost_usd": 0.001,
+    "usage": {
+      "in": 39925,
+      "cached": 34791,
+      "out": 277
+    }
+  },
+  {
+    "id": "C14",
+    "question": "What's our conversion?",
+    "answer": "Your overall **Conversion Rate** is **1.91%** across all dates in the model (orders \u00f7 sessions).",
+    "tool_calls": 6,
+    "seconds": 15.3,
+    "cost_usd": 0.00083,
+    "usage": {
+      "in": 37599,
+      "cached": 33631,
+      "out": 193
+    }
+  },
+  {
+    "id": "C15",
+    "question": "How big is our average order?",
+    "answer": "Your average order value is **$178.85** across all dates in the data (May 1, 2025\u2013October 31, 2026), using the **Average Order Value** measure (Revenue \u00f7 Orders).",
+    "tool_calls": 4,
+    "seconds": 11.8,
+    "cost_usd": 0.0009,
+    "usage": {
+      "in": 34028,
+      "cached": 28887,
+      "out": 190
+    }
+  },
+  {
+    "id": "C16",
+    "question": "What is the gender split of our customers?",
+    "answer": "The model does not contain a gender field, so I can\u2019t determine the customer gender split. The **Customers** measure is available for counting customers, but not by gender.",
+    "tool_calls": 6,
+    "seconds": 14.5,
+    "cost_usd": 0.00097,
+    "usage": {
+      "in": 38615,
+      "cached": 33565,
+      "out": 251
+    }
+  },
+  {
+    "id": "C17",
+    "question": "How much did we spend on TV advertising?",
+    "answer": "There is no TV advertising spend in the model. The **Ad Spend** measure covers only Meta Ads and Google Ads; TV is not a listed channel, so its spend is unavailable.",
+    "tool_calls": 8,
+    "seconds": 21.6,
+    "cost_usd": 0.00124,
+    "usage": {
+      "in": 59488,
+      "cached": 54448,
+      "out": 393
+    }
+  },
+  {
+    "id": "C18",
+    "question": "What was the ROAS of our influencer partnerships?",
+    "answer": "There\u2019s no influencer-partnership channel in the model, so it can\u2019t provide an influencer ROAS. The available channel ROAS figures are **Meta Ads: 2.83** and **Google Ads: 3.37** (all dates). ROAS is **Paid Revenue \u00f7 Ad Spend**.",
+    "tool_calls": 8,
+    "seconds": 19.2,
+    "cost_usd": 0.00123,
+    "usage": {
+      "in": 50920,
+      "cached": 44976,
+      "out": 362
+    }
+  },
+  {
+    "id": "C19",
+    "question": "Why did revenue drop in October 2026 compared with September 2026?",
+    "answer": "Revenue **did not drop**; it increased from **$532,759 in September 2026** to **$617,068 in October 2026**\u2014up **$84,309 (15.8%)**. The increase came from all channels; the largest gains were **Organic Search (+$20,642)** and **Meta Ads (+$24,973)**. Measure: **Revenue** (sales after discounts, before refunds), for September and October 2026.",
+    "tool_calls": 10,
+    "seconds": 24.2,
+    "cost_usd": 0.00172,
+    "usage": {
+      "in": 67221,
+      "cached": 59578,
+      "out": 717
+    }
+  },
+  {
+    "id": "C20",
+    "question": "The UK has a higher return rate than the US, right?",
+    "answer": "No. Using the standard **Return Rate %** (returned units \u00f7 units sold), across all dates, the UK is **8.9%** and the US is **9.3%**. The alternative **Refund Rate %** is also lower in the UK: **10.6%** vs **11.1%** in the US.",
+    "tool_calls": 8,
+    "seconds": 22.7,
+    "cost_usd": 0.0012,
+    "usage": {
+      "in": 58409,
+      "cached": 53786,
+      "out": 403
+    }
+  }
+]
