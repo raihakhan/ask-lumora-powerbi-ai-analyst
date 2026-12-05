@@ -1,0 +1,14 @@
+.venv/
+backup/
+__pycache__/
+# raw MCP logs and per-question transcripts contain the computer name
+results/mcp-audit/
+results/mcp-help*.txt
+results/**/A[0-9]*.json
+results/**/B[0-9]*.json
+results/*/Q.json
+results/*.log
+results/*/run.log
+# Power BI local files
+pbip/**/.pbi/localSettings.json
+pbip/**/.pbi/cache.abf

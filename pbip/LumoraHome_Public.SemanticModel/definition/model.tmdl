@@ -1,0 +1,38 @@
+/// Lumora Home: a fictional online home-goods store selling in the US and UK (synthetic demo data). Sales, returns, ad spend and sessions run from 1 May 2025 to 31 Oct 2026. The Date table runs from 1 Jan 2025 to 31 Dec 2026, so dates outside the data range return blank. Answer with the measures in the _Measures table; their descriptions give the business definitions. Blank means no data, not zero. Customer names are not unique: use customer_id or Customer[Customer Label].
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Sessions","Returns","Ad Spend","Product","Date","Customer","Country","Channel","Campaign","_Measures","Order Lines"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode","MCP-PBIModeling"]
+
+ref table Sessions
+ref table DateTableTemplate_9558e427-41ab-454a-ad52-f01aee4b76ef
+ref table Returns
+ref table 'Ad Spend'
+ref table Product
+ref table Date
+ref table Customer
+ref table LocalDateTable_4961225a-4978-496d-9a53-74c0539dfcff
+ref table Country
+ref table Channel
+ref table Campaign
+ref table LocalDateTable_c7022247-b818-4b75-885b-db4547bb2934
+ref table LocalDateTable_be722d0f-1fba-4431-a081-abb2de5ee6c5
+ref table _Measures
+ref table 'Order Lines'
+ref table 'Profit Steps'
+ref table 'Profit Access'
+
+ref role Owner
+
+ref cultureInfo en-US
+

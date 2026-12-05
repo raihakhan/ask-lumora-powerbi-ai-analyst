@@ -1,0 +1,151 @@
+/// One row per returned order line (fact table). Dated by return_date, not by the original order date, so refunds land in the month of the return.
+table Returns
+	lineageTag: 7f4d20f3-b887-47b8-b39e-e8c6c3181398
+
+	column return_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 872e6a3a-2784-4516-8a6c-630e96dc36a0
+		summarizeBy: sum
+		sourceColumn: return_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_line_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fc08b4c5-6818-426e-846d-164cb7d18475
+		summarizeBy: sum
+		sourceColumn: order_line_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 52e8a264-14fb-428e-81da-74c00a0381ab
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date of the return. Refunds are counted on this date.
+	column return_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e7b2b80a-f154-4df0-88b3-4f5b2bd86dd2
+		summarizeBy: none
+		sourceColumn: return_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ddef0581-ef6d-491b-b1dd-806662323a8a
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 808db5f3-0468-4e7a-9bd9-cb59e8f49c17
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9ca1e75c-6702-477d-9404-bc4380413273
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 35bbbd23-05e4-4d0f-8d27-122af18afbdb
+		summarizeBy: none
+		sourceColumn: country_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column returned_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: b623e481-1968-4eca-9bd7-e284e89729aa
+		summarizeBy: sum
+		sourceColumn: returned_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column refund_amount
+		dataType: double
+		lineageTag: cc25493d-3484-410c-bf2c-29958ebefd7a
+		summarizeBy: sum
+		sourceColumn: refund_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Reason given for the return.
+	column return_reason
+		dataType: string
+		lineageTag: bd03386e-54a6-4fda-ba7c-2dd23c91b50b
+		summarizeBy: none
+		sourceColumn: return_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 if the item went back into stock (its cost is recovered), else 0.
+	column is_restocked
+		dataType: int64
+		formatString: 0
+		lineageTag: 222fbf00-2d6c-45fa-90df-1691e9499272
+		summarizeBy: sum
+		sourceColumn: is_restocked
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Returns = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-1.pooler.supabase.com:5432", "postgres"),
+				    lumora_fact_returns = Source{[Schema="lumora",Item="fact_returns"]}[Data]
+				in
+				    lumora_fact_returns
+
+	annotation PBI_ResultType = Table
+

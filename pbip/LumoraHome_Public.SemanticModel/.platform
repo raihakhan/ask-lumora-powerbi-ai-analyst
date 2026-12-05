@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "LumoraHome_Public"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "459a878f-1d57-4351-b850-212109f35acb"
+  }
+}

@@ -1,0 +1,87 @@
+relationship 42c99495-d005-4eea-b91e-9e69573f1eb7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Customer.first_order_date
+	toColumn: LocalDateTable_4961225a-4978-496d-9a53-74c0539dfcff.Date
+
+relationship f69d2a75-e727-452d-a105-67bcc124d244
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Campaign.start_date
+	toColumn: LocalDateTable_c7022247-b818-4b75-885b-db4547bb2934.Date
+
+relationship 208489b8-dfb6-47ea-84f3-bf68bb6f26c8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Campaign.end_date
+	toColumn: LocalDateTable_be722d0f-1fba-4431-a081-abb2de5ee6c5.Date
+
+relationship AutoDetected_b9e2ddaa-9e57-4ac4-8669-4f615fcea3a5
+	fromColumn: Returns.product_id
+	toColumn: Product.product_id
+
+relationship f46395c9-cb55-3de6-5ddf-8a400fb97d77
+	fromColumn: 'Order Lines'.order_date
+	toColumn: Date.date
+
+relationship 91736307-4c08-ad18-586b-e373618cdd3b
+	fromColumn: 'Ad Spend'.date
+	toColumn: Date.date
+
+relationship d0ce2838-f9e4-a881-57a2-27e1403c8fb8
+	fromColumn: Sessions.date
+	toColumn: Date.date
+
+relationship dc50477f-a6e0-f616-c3a0-899ddc4f7aa0
+	fromColumn: 'Order Lines'.customer_id
+	toColumn: Customer.customer_id
+
+relationship 75f7db8f-a916-877c-a7f7-e7c39702fd53
+	fromColumn: Returns.customer_id
+	toColumn: Customer.customer_id
+
+relationship e6ff442f-7d8a-6e97-34cf-56b8b380c1c2
+	fromColumn: 'Order Lines'.channel_id
+	toColumn: Channel.channel_id
+
+relationship 4fce0027-e8ec-1029-a8e4-4445362109ba
+	fromColumn: Returns.channel_id
+	toColumn: Channel.channel_id
+
+relationship f270b8c1-6a2f-b11a-2c66-3349756d043e
+	fromColumn: 'Ad Spend'.channel_id
+	toColumn: Channel.channel_id
+
+relationship 26dea74d-c251-3e9a-25ea-028e129ab2bc
+	fromColumn: Sessions.channel_id
+	toColumn: Channel.channel_id
+
+relationship 20c92e97-44d3-2ffd-65bd-588aa782865d
+	fromColumn: 'Order Lines'.country_id
+	toColumn: Country.country_id
+
+relationship f59fd345-3037-1370-0ed0-80e9ba5562d3
+	fromColumn: Sessions.country_id
+	toColumn: Country.country_id
+
+relationship f5333e49-65b9-ab5c-aab6-8c4ac77df5f7
+	fromColumn: 'Ad Spend'.country_id
+	toColumn: Country.country_id
+
+relationship c34b3a8f-3036-efed-68da-b043df6fa5c9
+	fromColumn: Returns.country_id
+	toColumn: Country.country_id
+
+relationship 81341bd1-670a-ee73-4bb7-cc154c4594b1
+	fromColumn: 'Order Lines'.campaign_id
+	toColumn: Campaign.campaign_id
+
+relationship 783771ad-a8c3-9498-36d3-ebcba87fa0ce
+	fromColumn: 'Ad Spend'.campaign_id
+	toColumn: Campaign.campaign_id
+
+relationship b29b7ffb-2c8f-df01-4df1-cfacfa272d7d
+	fromColumn: 'Order Lines'.product_id
+	toColumn: Product.product_id
+
+relationship f02cdd3f-4d04-17f9-5f0b-35451e06a259
+	fromColumn: Returns.return_date
+	toColumn: Date.date
+

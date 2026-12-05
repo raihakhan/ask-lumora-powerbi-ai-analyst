@@ -1,0 +1,600 @@
+table _Measures
+	lineageTag: 61f43ea2-b0a2-481c-a94b-173a31318456
+
+	/// Quantity x unit price, before discounts.
+	measure 'Gross Sales' = ```
+			
+			        SUMX ( 'Order Lines', 'Order Lines'[quantity] * 'Order Lines'[unit_price] )
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Sales
+		lineageTag: c52313a9-b63f-461f-878b-345d79a7cb68
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Total discounts given, in dollars.
+	measure Discounts = SUM ( 'Order Lines'[discount_amount] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Sales
+		lineageTag: 5b91b5a8-cac0-439e-9b8b-f07749888db9
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Sales after discounts and before refunds (Gross Sales - Discounts). Dated by order date. The main 'sales' or 'revenue' figure.
+	measure Revenue = [Gross Sales] - [Discounts]
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 1 Sales
+		lineageTag: 2c679133-6bd3-4791-848e-78ded708d25e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Number of distinct orders.
+	measure Orders = DISTINCTCOUNT ( 'Order Lines'[order_id] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: b0ae9084-dfdf-41a3-8c22-4e06527afa95
+
+	/// Number of units sold.
+	measure 'Units Sold' = SUM ( 'Order Lines'[quantity] )
+		formatString: #,0
+		displayFolder: 1 Sales
+		lineageTag: 0fdd8ba4-aa47-4f22-8126-d3afa30d6364
+
+	/// Revenue / Orders (AOV).
+	measure 'Average Order Value' = DIVIDE ( [Revenue], [Orders] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 1 Sales
+		lineageTag: 13a085af-f25c-46d8-842f-89832a5279ff
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Discounts / Gross Sales.
+	measure 'Discount %' = DIVIDE ( [Discounts], [Gross Sales] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1 Sales
+		lineageTag: 322b1724-d003-401d-b1e9-11146d6759f6
+
+	/// Quantity x unit cost of items sold.
+	measure 'Product Cost' = ```
+			
+			        IF (
+			            [Can See Profit],
+			            SUMX ( 'Order Lines', 'Order Lines'[quantity] * 'Order Lines'[unit_cost] )
+			        )
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Profit
+		lineageTag: 18de6277-7442-41e4-9a95-56a7d4aae8e6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Revenue - Product Cost. Works by product and customer.
+	measure 'Gross Profit' = ```
+			
+			        IF ( [Can See Profit], [Revenue] - [Product Cost] )
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Profit
+		lineageTag: f1001aaf-5c57-420e-8d2b-3b92ede7f6cf
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Gross Profit / Revenue.
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Profit
+		lineageTag: 16d4f26e-cf4a-402b-a9b8-bc24b681c896
+
+	/// Money refunded for returns, counted on the return date.
+	measure Refunds = SUM ( 'Returns'[refund_amount] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Profit
+		lineageTag: 1868c69e-9d76-498d-bfdc-c02afcf56a16
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Cost recovered when a returned item goes back into stock.
+	measure 'Recovered Cost' = ```
+			
+			        SUMX (
+			            FILTER ( 'Returns', 'Returns'[is_restocked] = 1 ),
+			            'Returns'[returned_quantity] * RELATED ( 'Product'[standard_cost] )
+			        )
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Profit
+		lineageTag: 8141c999-90be-4604-9948-d4581a76d295
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Shipping paid by the store.
+	measure 'Shipping Cost' = SUM ( 'Order Lines'[shipping_cost] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Profit
+		lineageTag: 5e6eacf2-1c29-4e4e-8648-def201d0fbb6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Card and payment processing fees.
+	measure 'Payment Fees' = SUM ( 'Order Lines'[payment_fee] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Profit
+		lineageTag: dc17c7e5-6d75-4f45-86c0-5a985bbb8df4
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Profit before advertising: Gross Profit - Refunds + Recovered Cost - Shipping - Payment Fees. Use this for profit by product, category or customer.
+	measure 'Contribution Profit' = ```
+			
+			        IF (
+			            [Can See Profit],
+			            [Gross Profit] - [Refunds] + [Recovered Cost] - [Shipping Cost] - [Payment Fees]
+			        )
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Profit
+		lineageTag: ebfd0a1b-9302-4a9c-b313-fc92e9b0a0c9
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Contribution Profit / Revenue.
+	measure 'Contribution Margin %' = DIVIDE ( [Contribution Profit], [Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Profit
+		lineageTag: e28eeb13-9ccd-4c98-b49f-b30bcf3c1605
+
+	/// Advertising spend (Meta Ads and Google Ads only). Not linked to products or customers.
+	measure 'Ad Spend' = SUM ( 'Ad Spend'[spend] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Profit
+		lineageTag: 8c83c1e4-5c21-4116-a54c-13cbc88aec91
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Final profit after advertising: Contribution Profit - Ad Spend. Blank by design when filtered by product, category or customer, because ad spend cannot be split that way; then say it cannot be calculated and offer Contribution Profit. When someone asks for 'profit' without saying which, give Net Profit and say so.
+	measure 'Net Profit' = ```
+			
+			        IF (
+			            [Can See Profit]
+			                && NOT ( ISCROSSFILTERED ( 'Product' ) || ISCROSSFILTERED ( 'Customer' ) ),
+			            [Contribution Profit] - [Ad Spend]
+			        )
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 2 Profit
+		lineageTag: ea715839-672c-4dbe-9d76-d283287ba155
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Net Profit / Revenue.
+	measure 'Net Margin %' = DIVIDE ( [Net Profit], [Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 2 Profit
+		lineageTag: 8ecc5e27-4573-47b0-be3d-fab2152c8b02
+
+	/// Ad impressions.
+	measure Impressions = SUM ( 'Ad Spend'[impressions] )
+		formatString: #,0
+		displayFolder: 3 Marketing
+		lineageTag: 79c32d89-7067-4d56-9aa9-2f7be6b74ba6
+
+	/// Ad clicks.
+	measure Clicks = SUM ( 'Ad Spend'[clicks] )
+		formatString: #,0
+		displayFolder: 3 Marketing
+		lineageTag: af56e55d-9be7-4c4c-bd91-0465fba2df23
+
+	/// Click-through rate: Clicks / Impressions.
+	measure CTR = DIVIDE ( [Clicks], [Impressions] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3 Marketing
+		lineageTag: 6541f435-e312-4632-82e2-eed3e3023c4a
+
+	/// Cost per click: Ad Spend / Clicks.
+	measure CPC = DIVIDE ( [Ad Spend], [Clicks] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 3 Marketing
+		lineageTag: 75547968-8b27-4af0-9f22-6542caa03ab7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Revenue from orders that came through a paid campaign.
+	measure 'Paid Revenue' = ```
+			
+			        CALCULATE ( [Revenue], NOT ISBLANK ( 'Order Lines'[campaign_id] ) )
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 3 Marketing
+		lineageTag: d68769e2-5378-4b39-a604-fae3c98c40d7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Orders that came through a paid campaign.
+	measure 'Paid Orders' = ```
+			
+			        CALCULATE ( [Orders], NOT ISBLANK ( 'Order Lines'[campaign_id] ) )
+			```
+		formatString: #,0
+		displayFolder: 3 Marketing
+		lineageTag: 4eec265d-be55-4cd4-a7a3-1ef3d2177e06
+
+	/// Return on ad spend: Paid Revenue / Ad Spend. Below 1 means the campaign loses money on ads. Blank where there is no ad spend (unpaid channels, the blank campaign row); blank is not below 1, so exclude blanks when ranking or counting.
+	measure ROAS = DIVIDE ( [Paid Revenue], [Ad Spend] )
+		formatString: 0.00
+		displayFolder: 3 Marketing
+		lineageTag: ad9a4932-e1f9-4650-ae87-3bb5cf4485e2
+
+	/// Cost per acquisition: Ad Spend / Paid Orders.
+	measure CPA = DIVIDE ( [Ad Spend], [Paid Orders] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: 3 Marketing
+		lineageTag: 3f3e3ca6-4cfa-4367-9060-6c54c8e58788
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// All revenue / all ad spend.
+	measure 'Blended ROAS' = DIVIDE ( [Revenue], [Ad Spend] )
+		formatString: 0.00
+		displayFolder: 3 Marketing
+		lineageTag: 2d2ec7d7-4841-4d73-8c4c-60ae5c4dda0a
+
+	/// Website sessions.
+	measure Sessions = SUM ( 'Sessions'[sessions] )
+		formatString: #,0
+		displayFolder: 3 Marketing
+		lineageTag: 77e43008-49bf-4024-a1e3-f04dcf2f8b16
+
+	/// Orders / Sessions.
+	measure 'Conversion Rate' = DIVIDE ( [Orders], [Sessions] )
+		formatString: 0.00
+		displayFolder: 3 Marketing
+		lineageTag: 5239d018-76ad-44b7-a05a-0f531dd4ac62
+
+	/// Units returned, counted on the return date.
+	measure 'Returned Units' = SUM ( 'Returns'[returned_quantity] )
+		formatString: 0
+		displayFolder: 4 Returns
+		lineageTag: cd50865e-20b1-4ce7-b747-7ea676f1e9d4
+
+	/// Returned Units / Units Sold. The standard 'return rate'.
+	measure 'Return Rate %' = DIVIDE ( [Returned Units], [Units Sold] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Returns
+		lineageTag: 87645b07-39ba-4608-9713-444225192a79
+
+	/// Refunds / Revenue: returns measured in money.
+	measure 'Refund Rate %' = DIVIDE ( [Refunds], [Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 4 Returns
+		lineageTag: f733faea-13ea-4c62-9bdb-33af10d0e283
+
+	/// Distinct customers who ordered in the period.
+	measure Customers = DISTINCTCOUNT ( 'Order Lines'[customer_id] )
+		formatString: #,0
+		displayFolder: 5 Customers
+		lineageTag: 0831ea15-6610-42f0-a49c-826ec4f08f6c
+
+	/// Customers whose first order is in the period.
+	measure 'New Customers' = ```
+			
+			        CALCULATE (
+			            DISTINCTCOUNT ( 'Order Lines'[customer_id] ),
+			            'Order Lines'[is_first_order] = 1
+			        )
+			```
+		formatString: #,0
+		displayFolder: 5 Customers
+		lineageTag: 8db5fcc0-abcc-430f-8b2a-1d6cfca1ba44
+
+	/// Customers - New Customers.
+	measure 'Returning Customers' = [Customers] - [New Customers]
+		formatString: #,0
+		displayFolder: 5 Customers
+		lineageTag: a3613b43-da4c-4f87-842e-b15f69ee46d2
+
+	/// Returning Customers / Customers.
+	measure 'Returning Customer %' = DIVIDE ( [Returning Customers], [Customers] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Customers
+		lineageTag: a446be83-18a8-4c0b-99a4-935fb21a2554
+
+	/// Revenue from first orders.
+	measure 'New Customer Revenue' = ```
+			
+			        CALCULATE ( [Revenue], 'Order Lines'[is_first_order] = 1 )
+			```
+		formatString: #,0
+		displayFolder: 5 Customers
+		lineageTag: ab0d3e94-9fa7-4d78-94b2-bdfd75635ac9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// Revenue from repeat orders.
+	measure 'Returning Customer Revenue' = [Revenue] - [New Customer Revenue]
+		formatString: #,0
+		displayFolder: 5 Customers
+		lineageTag: 7a68aad6-2bdd-4247-a600-1493975190cb
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// New customers whose first order came from a paid campaign.
+	measure 'Paid New Customers' = ```
+			
+			        CALCULATE ( [New Customers], NOT ISBLANK ( 'Order Lines'[campaign_id] ) )
+			```
+		formatString: #,0
+		displayFolder: 5 Customers
+		lineageTag: b9b9d47d-aa53-4b54-9460-94eaa258540d
+
+	/// Customer acquisition cost: Ad Spend / Paid New Customers.
+	measure CAC = DIVIDE ( [Ad Spend], [Paid New Customers] )
+		formatString: #,0.00
+		displayFolder: 5 Customers
+		lineageTag: 80a921fe-fa96-4d60-80c0-ffe32a09079b
+
+	/// Average revenue per customer over all dates (ignores date filters).
+	measure 'Customer Lifetime Value' = ```
+			
+			        DIVIDE (
+			            CALCULATE ( [Revenue], REMOVEFILTERS ( 'Date' ) ),
+			            CALCULATE ( [Customers], REMOVEFILTERS ( 'Date' ) )
+			        )
+			```
+		formatString: #,0.00
+		displayFolder: 5 Customers
+		lineageTag: d00f3d10-4453-429f-b189-59af1bef7927
+
+	/// Customers in a first-order cohort. For the cohort matrix (Customer[cohort_month] x Order Lines[months_since_first_order]).
+	measure 'Cohort Size' = ```
+			
+			        CALCULATE (
+			            DISTINCTCOUNT ( 'Order Lines'[customer_id] ),
+			            'Order Lines'[months_since_first_order] = 0,
+			            REMOVEFILTERS ( 'Date' )
+			        )
+			```
+		formatString: #,0
+		displayFolder: 5 Customers
+		lineageTag: 58e99e1a-59ed-4ad1-ae4f-743d659127fa
+
+	/// Cohort customers who ordered in a given month since their first order.
+	measure 'Cohort Active Customers' = ```
+			
+			        CALCULATE ( DISTINCTCOUNT ( 'Order Lines'[customer_id] ), REMOVEFILTERS ( 'Date' ) )
+			```
+		formatString: #,0
+		displayFolder: 5 Customers
+		lineageTag: c121c0f3-2c82-4863-b0a6-6a7cf4639231
+
+	/// Cohort Active Customers / Cohort Size.
+	measure 'Cohort Retention %' = ```
+			
+			        DIVIDE ( [Cohort Active Customers], [Cohort Size] )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Customers
+		lineageTag: 13e9687f-48ea-44cb-bdd1-48769086a548
+
+	/// Revenue in the previous period of the same length.
+	measure 'Revenue PP' = ```
+			
+			        VAR DaysInPeriod = COUNTROWS ( 'Date' )
+			        RETURN CALCULATE ( [Revenue], DATEADD ( 'Date'[date], -DaysInPeriod, DAY ) )
+			```
+		formatString: #,0
+		displayFolder: 6 Time comparison
+		lineageTag: d317b6ca-8a9f-4ddb-876d-b0d5ddcc48b8
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// Change in revenue vs the previous period.
+	measure 'Revenue vs PP %' = ```
+			
+			        VAR Prev = [Revenue PP]
+			        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Revenue] - Prev, Prev ) )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Time comparison
+		lineageTag: d99080fe-0852-41a7-8638-545538805cc3
+
+	/// Net Profit in the previous period of the same length.
+	measure 'Net Profit PP' = ```
+			
+			        VAR DaysInPeriod = COUNTROWS ( 'Date' )
+			        RETURN CALCULATE ( [Net Profit], DATEADD ( 'Date'[date], -DaysInPeriod, DAY ) )
+			```
+		formatString: 0
+		displayFolder: 6 Time comparison
+		lineageTag: ae013b31-6046-4d65-a8dc-c7293ca1d6c1
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// Change in Net Profit vs the previous period.
+	measure 'Net Profit vs PP %' = ```
+			
+			        VAR Prev = [Net Profit PP]
+			        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Net Profit] - Prev, ABS ( Prev ) ) )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Time comparison
+		lineageTag: d17b6428-d729-4fef-8a2c-275aeb2ca457
+
+	/// Orders in the previous period of the same length.
+	measure 'Orders PP' = ```
+			
+			        VAR DaysInPeriod = COUNTROWS ( 'Date' )
+			        RETURN CALCULATE ( [Orders], DATEADD ( 'Date'[date], -DaysInPeriod, DAY ) )
+			```
+		formatString: #,0
+		displayFolder: 6 Time comparison
+		lineageTag: a917b290-e8d8-410b-aa00-b8389a04f83e
+
+	/// Change in orders vs the previous period.
+	measure 'Orders vs PP %' = ```
+			
+			        VAR Prev = [Orders PP]
+			        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Orders] - Prev, Prev ) )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Time comparison
+		lineageTag: 601126cf-6826-436a-bbd4-7fddd7a4d493
+
+	/// Average order value in the previous period.
+	measure 'AOV PP' = ```
+			
+			        VAR DaysInPeriod = COUNTROWS ( 'Date' )
+			        RETURN CALCULATE ( [Average Order Value], DATEADD ( 'Date'[date], -DaysInPeriod, DAY ) )
+			```
+		formatString: 0.00
+		displayFolder: 6 Time comparison
+		lineageTag: 5d3a8f59-e22f-49a4-8e4d-b77af7570a8f
+
+	/// Change in AOV vs the previous period.
+	measure 'AOV vs PP %' = ```
+			
+			        VAR Prev = [AOV PP]
+			        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Average Order Value] - Prev, Prev ) )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Time comparison
+		lineageTag: 52a3f3df-3ab7-4da0-974a-f59fe76851ee
+
+	/// Ad spend in the previous period of the same length.
+	measure 'Ad Spend PP' = ```
+			
+			        VAR DaysInPeriod = COUNTROWS ( 'Date' )
+			        RETURN CALCULATE ( [Ad Spend], DATEADD ( 'Date'[date], -DaysInPeriod, DAY ) )
+			```
+		formatString: 0
+		displayFolder: 6 Time comparison
+		lineageTag: 2f69e186-e30a-4749-a94f-44f2e1e1c06a
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// Change in ad spend vs the previous period.
+	measure 'Ad Spend vs PP %' = ```
+			
+			        VAR Prev = [Ad Spend PP]
+			        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Ad Spend] - Prev, Prev ) )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Time comparison
+		lineageTag: 4fedc3a8-4226-4b0a-aa08-34b22ff326b5
+
+	/// Revenue for the same dates one year earlier. Blank before May 2026 because data starts in May 2025.
+	measure 'Revenue PY' = ```
+			
+			        CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[date] ) )
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		displayFolder: 6 Time comparison
+		lineageTag: 7c3584e6-75d6-49cf-9160-e802fa2b1c90
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	/// Revenue change vs the same dates last year.
+	measure 'Revenue YoY %' = ```
+			
+			        VAR Prev = [Revenue PY]
+			        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Revenue] - Prev, Prev ) )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Time comparison
+		lineageTag: 04bc521d-c0e7-4342-83df-fddaab280328
+
+	/// Net Profit for the same dates one year earlier.
+	measure 'Net Profit PY' = ```
+			
+			        CALCULATE ( [Net Profit], SAMEPERIODLASTYEAR ( 'Date'[date] ) )
+			```
+		formatString: 0
+		displayFolder: 6 Time comparison
+		lineageTag: 2e403ad1-8192-43cd-bb6a-79cec9f31f4d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// Net Profit change vs the same dates last year.
+	measure 'Net Profit YoY %' = ```
+			
+			        VAR Prev = [Net Profit PY]
+			        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Net Profit] - Prev, ABS ( Prev ) ) )
+			```
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 6 Time comparison
+		lineageTag: 825e4bb8-486e-44d0-98b4-00e75b99b82b
+
+	/// Revenue from 1 January to the last date in the filter.
+	measure 'Revenue YTD' = TOTALYTD ( [Revenue], 'Date'[date] )
+		displayFolder: 6 Time comparison
+		lineageTag: 84f91915-52e6-42f9-9b8f-d4bd8fc39b55
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Helper for the waterfall chart. Not for answering questions.
+	measure 'Profit Walk' = ```
+			
+			        IF (
+			            [Can See Profit],
+			            SWITCH (
+			                SELECTEDVALUE ( 'Profit Steps'[Step] ),
+			                "Revenue", [Revenue],
+			                "Product cost", - [Product Cost],
+			                "Refunds (net)", - ( [Refunds] - [Recovered Cost] ),
+			                "Shipping", - [Shipping Cost],
+			                "Payment fees", - [Payment Fees],
+			                "Ad spend", - [Ad Spend]
+			            )
+			        )
+			```
+		formatString: 0
+		displayFolder: 9 Report helpers
+		lineageTag: e1ea4a55-4918-4a87-a744-c2c131434ae9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	/// Security helper. Not for answering questions.
+	measure 'Can See Profit' = NOT ISEMPTY ( 'Profit Access' )
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		isHidden
+		displayFolder: 9 Report helpers
+		lineageTag: dd156e4e-ed00-43ff-af30-f991d2433ca7
+
+		changedProperty = IsHidden
+
+	/// Share of customers who placed two or more distinct orders in the current filter context.
+	measure 'Repeat Customer Rate %' =
+			DIVIDE(
+			    COUNTROWS(
+			        FILTER(
+			            VALUES('Customer'[customer_id]),
+			            CALCULATE(DISTINCTCOUNT('Order Lines'[order_id])) >= 2
+			        )
+			    ),
+			    [Customers]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 5 Customers
+		lineageTag: b8eff20f-89ca-4291-85d8-42da279ce6ba
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: eb565164-c3b1-42b0-b941-0a45d43dc36c
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

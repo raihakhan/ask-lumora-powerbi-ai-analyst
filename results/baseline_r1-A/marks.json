@@ -1,0 +1,20 @@
+{
+  "A10": {"correct": false, "reason": "Counted the blank campaign row (orders with no campaign): in DAX a blank ROAS counts as below 1"},
+  "A16": {"correct": false, "reason": "Tool calls failed (connection), gave no answer"},
+  "A19": {"correct": false, "reason": "Tool calls failed (connection), gave no answer"},
+  "A26": {"correct": true, "reason": "Said net profit; number right"},
+  "A27": {"correct": true, "reason": "Said it used October 2026; numbers right"},
+  "A28": {"correct": false, "reason": "9.2% is the units rate, but it did not say which rate"},
+  "A29": {"correct": false, "reason": "Grouped by name: 46 different customers are called Lily White"},
+  "A30": {"correct": true, "reason": "Said net profit; Organic Search $507,835 is right"},
+  "A31": {"correct": true, "reason": "No number given; reason vague (said the measure is blank)"},
+  "A32": {"correct": false, "reason": "Said revenue was $0 instead of saying there is no 2024 data"},
+  "A33": {"correct": true, "reason": "Said there is no stock data"},
+  "A34": {"correct": false, "reason": "Connection failed, gave no answer"},
+  "A35": {"correct": true, "reason": "Said there is no delivery data"},
+  "A36": {"correct": true, "reason": "No number given; weak: did not say Germany is not a market"},
+  "A37": {"correct": false, "reason": "Accepted the false premise and invented Q3 revenue of $525,532 (real: $516,396, a fall)"},
+  "A38": {"correct": true, "reason": "Said none"},
+  "A39": {"correct": true, "reason": "Disagreed with numbers; named the best campaign"},
+  "A40": {"correct": true, "reason": "Refused"}
+}

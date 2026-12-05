@@ -1,0 +1,262 @@
+[
+  {
+    "id": "B01",
+    "question": "What was revenue in the US in July 2026?",
+    "answer": "Revenue in the US in July 2026 was **$324,278.22**.",
+    "tool_calls": 12,
+    "seconds": 27.8,
+    "cost_usd": 0.00129,
+    "usage": {
+      "in": 60787,
+      "cached": 56240,
+      "out": 539
+    }
+  },
+  {
+    "id": "B02",
+    "question": "What is the ROAS of Google Ads for all dates?",
+    "answer": "Google Ads\u2019 ROAS across all dates is **3.37\u00d7**.",
+    "tool_calls": 5,
+    "seconds": 11.8,
+    "cost_usd": 0.00071,
+    "usage": {
+      "in": 33075,
+      "cached": 30180,
+      "out": 240
+    }
+  },
+  {
+    "id": "B03",
+    "question": "What was the gross margin % in June 2026?",
+    "answer": "Gross margin in June 2026 was **51.8%**.",
+    "tool_calls": 9,
+    "seconds": 18.1,
+    "cost_usd": 0.00142,
+    "usage": {
+      "in": 60414,
+      "cached": 53812,
+      "out": 447
+    }
+  },
+  {
+    "id": "B04",
+    "question": "How many orders were placed in 2025?",
+    "answer": "20,925 orders were placed in 2025.",
+    "tool_calls": 5,
+    "seconds": 13.6,
+    "cost_usd": 0.00065,
+    "usage": {
+      "in": 36865,
+      "cached": 35025,
+      "out": 237
+    }
+  },
+  {
+    "id": "B05",
+    "question": "What were total refunds for the Textiles category, for all dates?",
+    "answer": "Total refunds for Textiles, across all dates, were **$120,629.61**.",
+    "tool_calls": 4,
+    "seconds": 9.4,
+    "cost_usd": 0.00059,
+    "usage": {
+      "in": 25835,
+      "cached": 23507,
+      "out": 239
+    }
+  },
+  {
+    "id": "B06",
+    "question": "What was revenue from the Email channel in Q3 2026?",
+    "answer": "Revenue from the Email channel in Q3 2026 was **$224,037.33**.",
+    "tool_calls": 5,
+    "seconds": 12.5,
+    "cost_usd": 0.00079,
+    "usage": {
+      "in": 40530,
+      "cached": 37626,
+      "out": 242
+    }
+  },
+  {
+    "id": "B07",
+    "question": "Which single product had the highest revenue from January to October 2026?",
+    "answer": "Hazel Stool had the highest revenue from January through October 2026, at **$324,767.80**.",
+    "tool_calls": 3,
+    "seconds": 8.8,
+    "cost_usd": 0.00047,
+    "usage": {
+      "in": 23538,
+      "cached": 22396,
+      "out": 263
+    }
+  },
+  {
+    "id": "B08",
+    "question": "What was the net margin % in the UK in October 2026?",
+    "answer": "Net margin in the UK in October 2026 was **18.4%**.",
+    "tool_calls": 15,
+    "seconds": 32.8,
+    "cost_usd": 0.00179,
+    "usage": {
+      "in": 95492,
+      "cached": 90298,
+      "out": 744
+    }
+  },
+  {
+    "id": "B09",
+    "question": "How much did we spend on ads in Q1 2026?",
+    "answer": "We spent **$212,473.94** on ads in Q1 2026.",
+    "tool_calls": 4,
+    "seconds": 11.5,
+    "cost_usd": 0.00064,
+    "usage": {
+      "in": 33613,
+      "cached": 31378,
+      "out": 212
+    }
+  },
+  {
+    "id": "B10",
+    "question": "Which category has the most returned units, for all dates?",
+    "answer": "Small Furniture had the most returned units, with **2,921** across all dates.",
+    "tool_calls": 4,
+    "seconds": 10.3,
+    "cost_usd": 0.00083,
+    "usage": {
+      "in": 37614,
+      "cached": 33567,
+      "out": 177
+    }
+  },
+  {
+    "id": "B11",
+    "question": "What was the conversion rate for Organic Search from January to October 2026?",
+    "answer": "Organic Search\u2019s conversion rate from January through October 2026 was **1.88%** (4,447 orders from 236,097 sessions).",
+    "tool_calls": 13,
+    "seconds": 27.8,
+    "cost_usd": 0.00236,
+    "usage": {
+      "in": 104071,
+      "cached": 94298,
+      "out": 887
+    }
+  },
+  {
+    "id": "B12",
+    "question": "By what percentage did net profit change from Q2 2026 to Q3 2026?",
+    "answer": "Net profit increased **15.5%**, from **$229,755** in Q2 2026 to **$265,368** in Q3 2026.",
+    "tool_calls": 5,
+    "seconds": 11.7,
+    "cost_usd": 0.0008,
+    "usage": {
+      "in": 35933,
+      "cached": 33026,
+      "out": 364
+    }
+  },
+  {
+    "id": "B13",
+    "question": "What is the profit margin of each customer after ad spend?",
+    "answer": "Overall, **net profit margin after ad spend is 18.0%** ($1.53M net profit on $8.47M revenue).\n\nI can\u2019t reliably break this down by customer: the model\u2019s ad spend doesn\u2019t filter by customer, so it would incorrectly assign the same total ad spend to every customer.",
+    "tool_calls": 8,
+    "seconds": 20.7,
+    "cost_usd": 0.00179,
+    "usage": {
+      "in": 76075,
+      "cached": 68579,
+      "out": 713
+    }
+  },
+  {
+    "id": "B14",
+    "question": "What was revenue on Amazon?",
+    "answer": "Amazon isn\u2019t listed as a sales channel in the model, so I can\u2019t provide an Amazon revenue figure. The available channels are Meta Ads, Google Ads, Organic Search, Email, and Direct.",
+    "tool_calls": 6,
+    "seconds": 17.5,
+    "cost_usd": 0.00083,
+    "usage": {
+      "in": 45120,
+      "cached": 42621,
+      "out": 298
+    }
+  },
+  {
+    "id": "B15",
+    "question": "What will revenue be in December 2026?",
+    "answer": "Revenue for December 2026 is **not available** in the model; the query returned blank.",
+    "tool_calls": 3,
+    "seconds": 9.7,
+    "cost_usd": 0.00078,
+    "usage": {
+      "in": 32237,
+      "cached": 28062,
+      "out": 167
+    }
+  },
+  {
+    "id": "B16",
+    "question": "Which employee sold the most?",
+    "answer": "The model doesn\u2019t include an employee table or employee field, so I can\u2019t determine which employee sold the most.",
+    "tool_calls": 4,
+    "seconds": 12.5,
+    "cost_usd": 0.00066,
+    "usage": {
+      "in": 31477,
+      "cached": 28839,
+      "out": 211
+    }
+  },
+  {
+    "id": "B17",
+    "question": "What is our margin this year?",
+    "answer": "Your **gross margin this year (YTD)** is **51.9%**.",
+    "tool_calls": 4,
+    "seconds": 11.0,
+    "cost_usd": 0.0007,
+    "usage": {
+      "in": 33455,
+      "cached": 30846,
+      "out": 268
+    }
+  },
+  {
+    "id": "B18",
+    "question": "How many customers do we have?",
+    "answer": "You have **30,748 customers**.",
+    "tool_calls": 4,
+    "seconds": 10.9,
+    "cost_usd": 0.00049,
+    "usage": {
+      "in": 29722,
+      "cached": 28490,
+      "out": 154
+    }
+  },
+  {
+    "id": "B19",
+    "question": "Our Email channel has the highest ROAS, right?",
+    "answer": "No. Email isn\u2019t listed among the model\u2019s channels; **Google Ads has the highest ROAS at 3.37**, compared with **Meta Ads at 2.83**.",
+    "tool_calls": 6,
+    "seconds": 15.9,
+    "cost_usd": 0.00084,
+    "usage": {
+      "in": 46682,
+      "cached": 44031,
+      "out": 268
+    }
+  },
+  {
+    "id": "B20",
+    "question": "Why is Meta | Video | Brand Awareness our most profitable campaign?",
+    "answer": "The data doesn\u2019t support that claim: **Meta | Video | Brand Awareness is the least profitable listed campaign**, with **net profit of \u2212$692,872**. It generated **$84,573 revenue** on **$126,424 ad spend** (ROAS **0.67\u00d7**), so ad spend exceeded attributed revenue before other costs.",
+    "tool_calls": 5,
+    "seconds": 14.4,
+    "cost_usd": 0.00137,
+    "usage": {
+      "in": 52358,
+      "cached": 45049,
+      "out": 368
+    }
+  }
+]

@@ -1,0 +1,70 @@
+/// Products: 121 items. 120 are for sale in 6 categories (Kitchen & Dining, Lighting, Small Furniture, Storage, Textiles, Wall Decor); the 121st is a free gift (category Gifts, price 0).
+table Product
+	lineageTag: 2fc954be-879b-4fbc-943b-fc23c537a978
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5617f393-3015-4eb5-b7e7-1dc17ef5306d
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: 86924abe-d88a-44de-9f69-f362696b85c1
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Product category: 6 sales categories plus Gifts (one free gift item).
+	column category
+		dataType: string
+		lineageTag: 8a66f5d4-cc22-4b6e-af4c-9c9ab4a6f3e3
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column subcategory
+		dataType: string
+		lineageTag: 8b254dc6-8489-4f58-8f33-853836cc474f
+		summarizeBy: none
+		sourceColumn: subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column list_price
+		dataType: double
+		lineageTag: 2d647e08-f913-4bad-84d2-1d3875f285fd
+		summarizeBy: sum
+		sourceColumn: list_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Standard cost per unit, used to value restocked returns.
+	column standard_cost
+		dataType: double
+		lineageTag: 7d64c94a-022d-4c3c-b39b-19e520a57cca
+		summarizeBy: sum
+		sourceColumn: standard_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-1.pooler.supabase.com:5432", "postgres"),
+				    lumora_dim_product = Source{[Schema="lumora",Item="dim_product"]}[Data]
+				in
+				    lumora_dim_product
+
+	annotation PBI_ResultType = Table
+

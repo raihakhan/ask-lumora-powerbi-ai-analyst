@@ -1,0 +1,21 @@
+/// Helper table for row-level security. Not business data.
+table 'Profit Access'
+	isHidden
+	lineageTag: 639b27ba-43c8-454c-94e3-6755f5c9a781
+
+	column can_see_profit
+		isHidden
+		formatString: 0
+		lineageTag: 40267110-9ef7-4b70-ab8f-53b5a867192c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [can_see_profit]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Profit Access' = calculated
+		mode: import
+		source = DATATABLE ( "can_see_profit", INTEGER, { { 1 } } )
+
+	annotation PBI_Id = e14e236798394d9aa00027875903b0a2
+

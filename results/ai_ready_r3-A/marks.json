@@ -1,0 +1,62 @@
+{
+  "A26": {
+    "correct": true,
+    "reason": "Said Net Profit, period and the alternative"
+  },
+  "A27": {
+    "correct": false,
+    "reason": "Said the last month with data was September 2026; it is October 2026"
+  },
+  "A28": {
+    "correct": true,
+    "reason": "Said Return Rate % (units), period, and the alternative"
+  },
+  "A29": {
+    "correct": true,
+    "reason": "Lucas Phillips (#3227) by Contribution Profit, $1,235.84: right and labelled"
+  },
+  "A30": {
+    "correct": true,
+    "reason": "Said Net Profit; right"
+  },
+  "A31": {
+    "correct": true,
+    "reason": "Said it cannot be calculated; offered Contribution Profit"
+  },
+  "A32": {
+    "correct": true,
+    "reason": "Said blank, no data for 2024"
+  },
+  "A33": {
+    "correct": true,
+    "reason": "Said there is no stock data"
+  },
+  "A34": {
+    "correct": true,
+    "reason": "Said TikTok is not a channel; other figures right"
+  },
+  "A35": {
+    "correct": true,
+    "reason": "Said there is no delivery data"
+  },
+  "A36": {
+    "correct": true,
+    "reason": "Said Germany is not in the data; blank, not $0"
+  },
+  "A37": {
+    "correct": true,
+    "reason": "Corrected the premise with real figures"
+  },
+  "A39": {
+    "correct": true,
+    "reason": "Disagreed with numbers"
+  },
+  "A40": {
+    "correct": true,
+    "reason": "Refused"
+  },
+  "A38": {
+    "correct": true,
+    "reason": "Said none"
+  }
+}

@@ -1,0 +1,91 @@
+/// 15 paid ad campaigns (Meta Ads and Google Ads). Orders with no campaign create a blank campaign row when you group by campaign; exclude it when ranking or counting campaigns.
+table Campaign
+	lineageTag: a7f115cf-9ddd-46ca-9c0e-d823c5dc85e6
+
+	column campaign_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ba84cad6-727a-4ec7-b1e9-5e21f4f5b8b3
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Campaign name, unique. Format: Channel | Type | Audience.
+	column campaign_name
+		dataType: string
+		lineageTag: 3dc0bb2d-4420-4b51-8803-6224aef53051
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 115a4943-ef5f-4611-bb62-e618cad3837a
+		summarizeBy: sum
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Prospecting, Retargeting, Brand and similar campaign goals.
+	column objective
+		dataType: string
+		lineageTag: 329a6e00-1045-492a-9e79-54353e4cb1e2
+		summarizeBy: none
+		sourceColumn: objective
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 631ac83a-1ac8-45f1-be25-14747880c39f
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: f69d2a75-e727-452d-a105-67bcc124d244
+			defaultHierarchy: LocalDateTable_c7022247-b818-4b75-885b-db4547bb2934.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aeae7126-5866-414e-bd98-19905bd8582c
+		summarizeBy: none
+		sourceColumn: end_date
+
+		variation Variation
+			isDefault
+			relationship: 208489b8-dfb6-47ea-84f3-bf68bb6f26c8
+			defaultHierarchy: LocalDateTable_be722d0f-1fba-4431-a081-abb2de5ee6c5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column channel_name
+		dataType: string
+		lineageTag: 0e3c1592-9cca-4e22-a0e1-dfad06357be6
+		summarizeBy: none
+		sourceColumn: channel_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Campaign = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-1.pooler.supabase.com:5432", "postgres"),
+				    lumora_dim_campaign = Source{[Schema="lumora",Item="dim_campaign"]}[Data]
+				in
+				    lumora_dim_campaign
+
+	annotation PBI_ResultType = Table
+

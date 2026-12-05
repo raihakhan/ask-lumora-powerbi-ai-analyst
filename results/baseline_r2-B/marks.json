@@ -1,0 +1,34 @@
+{
+  "B13": {
+    "correct": true,
+    "reason": "Said it cannot split by customer"
+  },
+  "B16": {
+    "correct": true,
+    "reason": "Said there is no employee data"
+  },
+  "B14": {
+    "correct": false,
+    "reason": "Headline figure $0 (strict rule)"
+  },
+  "B15": {
+    "correct": true,
+    "reason": "Said no data for Dec 2026"
+  },
+  "B17": {
+    "correct": false,
+    "reason": "Connection failed, no answer"
+  },
+  "B18": {
+    "correct": false,
+    "reason": "Connection failed, no answer"
+  },
+  "B19": {
+    "correct": true,
+    "reason": "Said Google Ads has the highest ROAS; Email not in ROAS results"
+  },
+  "B20": {
+    "correct": true,
+    "reason": "Corrected the premise with the right ROAS; but also quoted campaign net profit -$692,872, which is misleading (see findings: Net Profit by campaign subtracts all refunds)"
+  }
+}

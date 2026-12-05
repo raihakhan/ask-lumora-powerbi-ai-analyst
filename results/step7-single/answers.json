@@ -1,0 +1,15 @@
+[
+  {
+    "id": "Q",
+    "question": "Please add a measure called 'Repeat Customer Rate %': the share of customers who have placed two or more separate orders. Then tell me its value for all dates.",
+    "answer": "Added **Repeat Customer Rate %** to the `_Measures` table. It is **29.6%** for **all dates** (customers with two or more distinct orders divided by customers who ordered).",
+    "tool_calls": 8,
+    "seconds": 22.8,
+    "cost_usd": 0.00193,
+    "usage": {
+      "in": 61825,
+      "cached": 49895,
+      "out": 486
+    }
+  }
+]

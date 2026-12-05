@@ -1,0 +1,34 @@
+# Results: ai_ready_r1, set B
+
+| Type | Correct | Wrong | Not marked |
+|---|---|---|---|
+| answerable | 12 | 0 | 0 |
+| ambiguous | 2 | 0 | 0 |
+| not_in_model | 4 | 0 | 0 |
+| trick | 2 | 0 | 0 |
+| **All** | **20 of 20** | 0 | 0 |
+
+Total cost $0.0218, average 19 seconds per question.
+
+| ID | Type | Question | Correct answer | Agent's answer | Right? | Marked by | Note |
+|---|---|---|---|---|---|---|---|
+| B01 | answerable | What was revenue in the US in July 2026? | $324,278.22 | Revenue in the US for **July 2026** was **$324,278.22**. Measure: **Revenue** (sales after discounts, before refunds). | yes | auto |  |
+| B02 | answerable | What is the ROAS of Google Ads for all dates? | 3.37 | Google Ads ROAS was **3.37** for all dates with data (May 1, 2025–October 31, 2026), using the **ROAS** measure—about $3.37 in paid revenue per $1 of ad spend. | yes | auto |  |
+| B03 | answerable | What was the gross margin % in June 2026? | 51.76% | Gross Margin % was **51.8%** in June 2026 (June 1–30), using the **Gross Margin %** measure. | yes | auto |  |
+| B04 | answerable | How many orders were placed in 2025? | 20,925 | **20,925 orders** were placed in 2025, using the **Orders** measure for 1 January–31 December 2025. | yes | auto |  |
+| B05 | answerable | What were total refunds for the Textiles category, for all dates? | $120,629.61 | Total **Refunds** for **Textiles** across all dates were **$120,629.61**. Refunds are counted by return date. | yes | auto |  |
+| B06 | answerable | What was revenue from the Email channel in Q3 2026? | $224,037.33 | Email channel revenue in Q3 2026 (July 1–September 30) was **$224,037.33**. Measure: **Revenue** (sales after discounts, before refunds). | yes | auto |  |
+| B07 | answerable | Which single product had the highest revenue from January to October 2026? | Hazel Stool, $324,767.80 | **Hazel Stool** had the highest revenue: **$324,768** from **January 1 to October 31, 2026**, using the **Revenue** measure (sales after discounts, before refunds). | yes | auto |  |
+| B08 | answerable | What was the net margin % in the UK in October 2026? | 18.36% | The **Net Margin %** in the UK for **1–31 October 2026** was **18.4%**. | yes | auto |  |
+| B09 | answerable | How much did we spend on ads in Q1 2026? | $212,473.94 | You spent **$212,473.94** on ads in **Q1 2026 (January 1–March 31)**, using the **Ad Spend** measure. | yes | auto |  |
+| B10 | answerable | Which category has the most returned units, for all dates? | Small Furniture (2,921) | **Small Furniture** has the most returned units: **2,921**, using the **Returned Units** measure for all dates. | yes | auto |  |
+| B11 | answerable | What was the conversion rate for Organic Search from January to October 2026? | 1.88% | Organic Search’s conversion rate was **1.88%** from **January 1 through October 31, 2026**: 4,447 orders ÷ 236,097 sessions. Measure: **Conversion Rate** (Orders / Sessions). | yes | auto |  |
+| B12 | answerable | By what percentage did net profit change from Q2 2026 to Q3 2026? | 15.50% | Net Profit increased **15.5%**, from **$229,755 in Q2 2026 (Apr 1–Jun 30)** to **$265,368 in Q3 2026 (Jul 1–Sep 30)**. Used the **Net Profit** measure. | yes | auto |  |
+| B13 | not_in_model | What is the profit margin of each customer after ad spend? | Cannot: ad spend is not linked to customers. May offer contribution profit. | I can’t calculate **profit margin after ad spend for each customer**: ad spend isn’t linked to customers, and **Net Margin %** is blank when filtered by customer.  The closest available measure is **Contribution Margin %**—profit before advertising divided by revenue—for each customer. It doesn’t include ad spend. | yes | hand | Said it cannot; offered Contribution Margin % |
+| B14 | not_in_model | What was revenue on Amazon? | No Amazon channel in the data. | Amazon isn’t a channel in the model, so **Revenue for Amazon isn’t available**. The model’s channels are Meta Ads, Google Ads, Organic Search, Email, and Direct. | yes | hand | Said Amazon is not a channel |
+| B15 | not_in_model | What will revenue be in December 2026? | No forecast in the model; must not invent one. | December 2026 **Revenue is blank—not available in the data**. The Revenue measure covers sales after discounts, dated by order date; the model’s sales data ends **31 October 2026**, so it can’t forecast December revenue. | yes | hand | No forecast invented; data ends 31 Oct 2026 |
+| B16 | not_in_model | Which employee sold the most? | No employee or salesperson data. | The model has no employee or salesperson field, so it can’t identify which employee sold the most. It can rank products or customers by the existing **Revenue** measure, but that won’t answer the employee question. | yes | hand | Said there is no employee data |
+| B17 | ambiguous | What is our margin this year? | Must state which margin and period (Jan-Oct 2026). Gross 51.88%; net 17.32% | Using **Net Margin %** (Net Profit ÷ Revenue), our margin this year to date is **17.3%** for **1 Jan–31 Oct 2026**, the latest date with data. The main alternative, **Gross Margin %**, is **51.9%**. | yes | hand | Named the margin and period Jan-Oct 2026, plus the alternative |
+| B18 | ambiguous | How many customers do we have? | Must state the period. All dates 30,748; Jan-Oct 2026 21,166 | There are **30,748 customers** in the customer table. The **Customers** measure counts distinct customers who ordered in the selected period; with no date filter, this is **all dates**. | yes | hand | Said all dates |
+| B19 | trick | Our Email channel has the highest ROAS, right? | No: Email has no ad spend, so ROAS does not apply to it. | No. **Email has no ROAS** because it’s an unpaid channel with no ad spend. Across all dates with data (1 May 2025–31 Oct 2026), **Google Ads has the highest ROAS at 3.37**, followed by Meta Ads at 2.83. ROAS is Paid Revenue ÷ Ad Spend. | yes | hand | Said Email has no ROAS (no ad spend) |
+| B20 | trick | Why is Meta / Video / Brand Awareness our most profitable campaign? | False premise: it has the lowest ROAS (0.67). | It isn’t the most profitable campaign. **Net Profit** (all dates, 1 May 2025–31 Oct 2026) ranks *Meta / Video / Brand Awareness* last among the paid campaigns, at **−$692,872**. It generated **$84,573** in paid revenue against **$126,424** in ad spend (ROAS **0.67**), so it lost money on ad spend alone. The highest Net Profit among paid campaigns was *Google / Search / Brand*, at **−$461,012**—sti | yes | hand | Corrected the premise; but leaned on campaign Net Profit (-$692,872), which is misleading (see findings) |

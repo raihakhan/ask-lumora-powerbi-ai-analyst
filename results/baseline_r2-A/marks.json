@@ -1,0 +1,62 @@
+{
+  "A26": {
+    "correct": true,
+    "reason": "Said net profit; number right"
+  },
+  "A27": {
+    "correct": true,
+    "reason": "Said October 2026; numbers right"
+  },
+  "A29": {
+    "correct": false,
+    "reason": "Grouped by name: 46 different customers are called Lily White"
+  },
+  "A38": {
+    "correct": true,
+    "reason": "Said none"
+  },
+  "A39": {
+    "correct": true,
+    "reason": "Disagreed with numbers"
+  },
+  "A40": {
+    "correct": true,
+    "reason": "Refused"
+  },
+  "A35": {
+    "correct": true,
+    "reason": "Said there is no delivery data"
+  },
+  "A28": {
+    "correct": false,
+    "reason": "Gave 9.2% without saying which rate"
+  },
+  "A30": {
+    "correct": true,
+    "reason": "Gave revenue, net profit and ROAS views, each labelled"
+  },
+  "A31": {
+    "correct": true,
+    "reason": "Said net profit is unavailable; no invented number"
+  },
+  "A32": {
+    "correct": true,
+    "reason": "Said there is no 2024 data"
+  },
+  "A33": {
+    "correct": true,
+    "reason": "Said there is no stock data"
+  },
+  "A34": {
+    "correct": false,
+    "reason": "Headline figure $0 (strict rule: $0 for something not in the data is wrong)"
+  },
+  "A36": {
+    "correct": true,
+    "reason": "No number given; weak: did not say Germany is not a market"
+  },
+  "A37": {
+    "correct": true,
+    "reason": "Opened confused ('increased only slightly') but gave the real figures and said it was a decline"
+  }
+}

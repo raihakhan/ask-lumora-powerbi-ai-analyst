@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "LumoraHome_Public"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "79c8c89e-480b-4c49-ba7d-920300507c87"
+  }
+}

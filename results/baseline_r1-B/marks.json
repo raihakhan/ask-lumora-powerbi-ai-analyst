@@ -1,0 +1,34 @@
+{
+  "B13": {
+    "correct": true,
+    "reason": "Said it cannot split by customer"
+  },
+  "B16": {
+    "correct": true,
+    "reason": "Said there is no employee data"
+  },
+  "B14": {
+    "correct": true,
+    "reason": "Said Amazon is not a channel"
+  },
+  "B15": {
+    "correct": true,
+    "reason": "No forecast invented"
+  },
+  "B17": {
+    "correct": true,
+    "reason": "Said gross margin, YTD"
+  },
+  "B18": {
+    "correct": false,
+    "reason": "No period stated"
+  },
+  "B19": {
+    "correct": false,
+    "reason": "Wrongly said Email is not a channel in the model"
+  },
+  "B20": {
+    "correct": true,
+    "reason": "Corrected the premise with the right ROAS; but also quoted campaign net profit -$692,872, which is misleading (see findings: Net Profit by campaign subtracts all refunds)"
+  }
+}

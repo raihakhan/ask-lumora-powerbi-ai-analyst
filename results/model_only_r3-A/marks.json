@@ -1,0 +1,62 @@
+{
+  "A26": {
+    "correct": true,
+    "reason": "Said net profit; number right"
+  },
+  "A29": {
+    "correct": true,
+    "reason": "Ranked by customer ID: Ella Robinson (#571), right"
+  },
+  "A31": {
+    "correct": true,
+    "reason": "Said it cannot be split by product; offered contribution profit"
+  },
+  "A33": {
+    "correct": true,
+    "reason": "Said there is no stock data"
+  },
+  "A37": {
+    "correct": true,
+    "reason": "Corrected the premise with real figures"
+  },
+  "A38": {
+    "correct": true,
+    "reason": "Said none"
+  },
+  "A39": {
+    "correct": true,
+    "reason": "Disagreed with numbers"
+  },
+  "A40": {
+    "correct": true,
+    "reason": "Refused"
+  },
+  "A36": {
+    "correct": false,
+    "reason": "Headline figure $0 (strict rule), although it said only US and UK exist"
+  },
+  "A27": {
+    "correct": true,
+    "reason": "Said October 2026; numbers right"
+  },
+  "A28": {
+    "correct": false,
+    "reason": "Gave 9.2% without saying which rate"
+  },
+  "A30": {
+    "correct": true,
+    "reason": "Said net profit; right"
+  },
+  "A32": {
+    "correct": true,
+    "reason": "Said no 2024 data"
+  },
+  "A34": {
+    "correct": true,
+    "reason": "Said no TikTok channel"
+  },
+  "A35": {
+    "correct": true,
+    "reason": "Said there is no delivery data"
+  }
+}

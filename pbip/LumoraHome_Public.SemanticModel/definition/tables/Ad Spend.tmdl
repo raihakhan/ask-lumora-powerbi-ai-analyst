@@ -1,0 +1,101 @@
+/// Daily ad spend, impressions and clicks by campaign, channel and country (fact table). Only the paid channels Meta Ads and Google Ads have ad spend. Not linked to products or customers.
+table 'Ad Spend'
+	lineageTag: 247b197b-8e5e-4b42-ba4a-0a9b8e80b833
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 99fd2145-ad0e-4251-ad44-c64272647660
+		summarizeBy: none
+		sourceColumn: date
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column campaign_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d3005073-7859-4f5f-a31c-743f266e611a
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend
+		dataType: double
+		lineageTag: c8ca70b7-a969-48b2-ae4c-8d2fd2b91a6a
+		summarizeBy: sum
+		sourceColumn: spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column impressions
+		dataType: int64
+		formatString: 0
+		lineageTag: 33b303c1-b8eb-441d-9cc8-e4f7086a5909
+		summarizeBy: sum
+		sourceColumn: impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column clicks
+		dataType: int64
+		formatString: 0
+		lineageTag: f03c0cf3-861c-4548-9e6b-2ae7f33535aa
+		summarizeBy: sum
+		sourceColumn: clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column conversions
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f6377ef-ad85-46d3-8dbb-72aa7715b221
+		summarizeBy: sum
+		sourceColumn: conversions
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3658a2df-a390-4e2f-8564-e93827d1ebe2
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b69549a3-b487-4ecd-beeb-23bf0f2a3fed
+		summarizeBy: none
+		sourceColumn: country_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Ad Spend' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-1.pooler.supabase.com:5432", "postgres"),
+				    lumora_fact_ad_spend = Source{[Schema="lumora",Item="fact_ad_spend"]}[Data]
+				in
+				    lumora_fact_ad_spend
+
+	annotation PBI_ResultType = Table
+

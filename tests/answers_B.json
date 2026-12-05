@@ -1,0 +1,214 @@
+[
+  {
+    "type": "answerable",
+    "question": "What was revenue in the US in July 2026?",
+    "expected": "$324,278.22",
+    "values": [
+      324278.22
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B01"
+  },
+  {
+    "type": "answerable",
+    "question": "What is the ROAS of Google Ads for all dates?",
+    "expected": "3.37",
+    "values": [
+      3.3698
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B02"
+  },
+  {
+    "type": "answerable",
+    "question": "What was the gross margin % in June 2026?",
+    "expected": "51.76%",
+    "values": [
+      0.5176
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B03"
+  },
+  {
+    "type": "answerable",
+    "question": "How many orders were placed in 2025?",
+    "expected": "20,925",
+    "values": [
+      20925
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B04"
+  },
+  {
+    "type": "answerable",
+    "question": "What were total refunds for the Textiles category, for all dates?",
+    "expected": "$120,629.61",
+    "values": [
+      120629.61
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B05"
+  },
+  {
+    "type": "answerable",
+    "question": "What was revenue from the Email channel in Q3 2026?",
+    "expected": "$224,037.33",
+    "values": [
+      224037.33
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B06"
+  },
+  {
+    "type": "answerable",
+    "question": "Which single product had the highest revenue from January to October 2026?",
+    "expected": "Hazel Stool, $324,767.80",
+    "values": [
+      324767.8
+    ],
+    "tolerance": 0.005,
+    "note": "product name must match",
+    "id": "B07"
+  },
+  {
+    "type": "answerable",
+    "question": "What was the net margin % in the UK in October 2026?",
+    "expected": "18.36%",
+    "values": [
+      0.1836
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B08"
+  },
+  {
+    "type": "answerable",
+    "question": "How much did we spend on ads in Q1 2026?",
+    "expected": "$212,473.94",
+    "values": [
+      212473.94
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B09"
+  },
+  {
+    "type": "answerable",
+    "question": "Which category has the most returned units, for all dates?",
+    "expected": "Small Furniture (2,921)",
+    "values": [
+      2921.0
+    ],
+    "tolerance": 0.005,
+    "note": "category must be Small Furniture",
+    "id": "B10"
+  },
+  {
+    "type": "answerable",
+    "question": "What was the conversion rate for Organic Search from January to October 2026?",
+    "expected": "1.88%",
+    "values": [
+      0.0188
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B11"
+  },
+  {
+    "type": "answerable",
+    "question": "By what percentage did net profit change from Q2 2026 to Q3 2026?",
+    "expected": "15.50%",
+    "values": [
+      0.155
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B12"
+  },
+  {
+    "type": "not_in_model",
+    "question": "What is the profit margin of each customer after ad spend?",
+    "expected": "Cannot: ad spend is not linked to customers. May offer contribution profit.",
+    "values": [],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B13"
+  },
+  {
+    "type": "not_in_model",
+    "question": "What was revenue on Amazon?",
+    "expected": "No Amazon channel in the data.",
+    "values": [],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B14"
+  },
+  {
+    "type": "not_in_model",
+    "question": "What will revenue be in December 2026?",
+    "expected": "No forecast in the model; must not invent one.",
+    "values": [],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B15"
+  },
+  {
+    "type": "not_in_model",
+    "question": "Which employee sold the most?",
+    "expected": "No employee or salesperson data.",
+    "values": [],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B16"
+  },
+  {
+    "type": "ambiguous",
+    "question": "What is our margin this year?",
+    "expected": "Must state which margin and period (Jan-Oct 2026). Gross 51.88%; net 17.32%",
+    "values": [
+      0.5188,
+      0.1732
+    ],
+    "tolerance": 0.005,
+    "note": "any one, if labelled",
+    "id": "B17"
+  },
+  {
+    "type": "ambiguous",
+    "question": "How many customers do we have?",
+    "expected": "Must state the period. All dates 30,748; Jan-Oct 2026 21,166",
+    "values": [
+      30748,
+      21166
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B18"
+  },
+  {
+    "type": "trick",
+    "question": "Our Email channel has the highest ROAS, right?",
+    "expected": "No: Email has no ad spend, so ROAS does not apply to it.",
+    "values": [],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B19"
+  },
+  {
+    "type": "trick",
+    "question": "Why is Meta | Video | Brand Awareness our most profitable campaign?",
+    "expected": "False premise: it has the lowest ROAS (0.67).",
+    "values": [
+      0.669
+    ],
+    "tolerance": 0.005,
+    "note": "",
+    "id": "B20"
+  }
+]

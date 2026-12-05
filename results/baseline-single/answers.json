@@ -1,0 +1,15 @@
+[
+  {
+    "id": "Q",
+    "question": "What was revenue in October 2026?",
+    "answer": "Revenue in October 2026 was **$617,068**.",
+    "tool_calls": 9,
+    "seconds": 38.4,
+    "cost_usd": 0.00169,
+    "usage": {
+      "in": 65504,
+      "cached": 56417,
+      "out": 441
+    }
+  }
+]

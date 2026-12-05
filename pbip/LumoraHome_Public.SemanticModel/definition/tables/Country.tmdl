@@ -1,0 +1,41 @@
+/// Countries the store sells in: United States (US) and United Kingdom (UK) only.
+table Country
+	lineageTag: fc6e3b9c-0ac7-46cf-bad9-2ac17fb0827a
+
+	column country_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c7314d0-480c-4274-a6a1-36e9cc749709
+		summarizeBy: none
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_code
+		dataType: string
+		lineageTag: f6a4386f-60ab-4255-9f0c-b9409ef5e235
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_name
+		dataType: string
+		lineageTag: 099231b7-d831-4dc6-9edd-59349b4df9c3
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Country = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-1.pooler.supabase.com:5432", "postgres"),
+				    lumora_dim_country = Source{[Schema="lumora",Item="dim_country"]}[Data]
+				in
+				    lumora_dim_country
+
+	annotation PBI_ResultType = Table
+

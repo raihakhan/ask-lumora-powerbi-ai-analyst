@@ -1,0 +1,5 @@
+EVALUATE
+ROW (
+    "UK Revenue", CALCULATE ( [Revenue], 'Country'[country_code] = "UK" ),
+    "UK Ad Spend", CALCULATE ( [Ad Spend], 'Country'[country_code] = "UK" )
+)

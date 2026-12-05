@@ -1,0 +1,59 @@
+/// Daily website sessions by channel and country (fact table).
+table Sessions
+	lineageTag: de9747f0-6bc2-4e0f-ab13-9239e3b41b60
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 394f1b9a-5d83-4d2d-9706-26945a41b8dd
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column channel_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 32fc898f-955b-4416-9711-f88bbeffcf58
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d640101d-3ac0-42f6-a05f-e41bdac953e9
+		summarizeBy: none
+		sourceColumn: country_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: f3dc00e9-7fb9-46fa-a25d-eb00666e50fc
+		summarizeBy: sum
+		sourceColumn: sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sessions = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-1.pooler.supabase.com:5432", "postgres"),
+				    lumora_fact_sessions = Source{[Schema="lumora",Item="fact_sessions"]}[Data]
+				in
+				    lumora_fact_sessions
+
+	annotation PBI_ResultType = Table
+

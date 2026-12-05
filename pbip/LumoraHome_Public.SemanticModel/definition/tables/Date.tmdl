@@ -1,0 +1,156 @@
+/// Calendar table, 1 Jan 2025 to 31 Dec 2026. Sales, returns, ad spend and sessions run from 1 May 2025 to 31 Oct 2026. The Date table runs from 1 Jan 2025 to 31 Dec 2026, so dates outside the data range return blank. Use this table for every date filter.
+table Date
+	lineageTag: 9aed8524-ff81-45a8-9b53-a7f5e8513e11
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 71b08906-ce9a-4699-a4a0-e3477298d87b
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d098b35-c559-4033-9684-4a73e7e6c777
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calendar quarter number 1 to 4.
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e526fe7-2fea-4cad-a007-a00912d3190a
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 43b28203-c9a7-456c-bd90-c3e123875ffa
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: bb1dd685-081f-4a35-b066-14c01cae9c2f
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_short
+		dataType: string
+		lineageTag: e47bce92-406f-4f3f-8b06-4a086d74b117
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Year and month as text, for example 2026-10.
+	column year_month
+		dataType: string
+		lineageTag: 2d53383f-01c7-4b61-887f-16c02f32b4a8
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Month label, for example Jan 2026 (sorted by year_month).
+	column Year_
+		dataType: string
+		lineageTag: 9dfc91b1-6594-4855-a352-af3d9249d391
+		summarizeBy: none
+		sourceColumn: Year_
+		sortByColumn: year_month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column iso_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c388451-2d4a-4e04-a2fb-9e472e3fffd4
+		summarizeBy: sum
+		sourceColumn: iso_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_week
+		dataType: string
+		lineageTag: d31c677b-f996-47a0-bc1c-c2b832994b55
+		summarizeBy: none
+		sourceColumn: year_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 93cad3d3-8864-43ba-bec0-403902e73137
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 0316e6d4-ccf7-4899-b8dd-1f8cf0ffe3e5
+		summarizeBy: sum
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 47c239bd-893d-414e-8e6d-d7221338a666
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: day_of_week
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 for Saturday and Sunday.
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 22aada41-1e90-4c12-b181-e036ae5b67de
+		summarizeBy: sum
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-1.pooler.supabase.com:5432", "postgres"),
+				    lumora_dim_date = Source{[Schema="lumora",Item="dim_date"]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(lumora_dim_date,{{"month_year_label", "Year_"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_ResultType = Table
+

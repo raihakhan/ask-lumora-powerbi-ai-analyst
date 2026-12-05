@@ -1,0 +1,59 @@
+// Lumora Home: profit measures that respect the Marketing Manager role.
+// Before running: create the 'Profit Access' table (docs/day-4-pages-3-4-security.md, step 6).
+// How to use: DAX query view -> paste this whole file -> Run -> compare the totals ->
+// "Update model with changes". It overwrites five existing measures and adds one new one.
+//
+// How it works: the Marketing Manager role filters 'Profit Access' down to zero rows.
+// Each profit measure first checks that the table still has a row. No row, no profit figure.
+// Every margin, previous-period and year-over-year measure is built on these five,
+// so they turn blank as well.
+
+DEFINE
+
+    MEASURE '_Measures'[Can See Profit] = NOT ISEMPTY ( 'Profit Access' )
+
+    MEASURE '_Measures'[Product Cost] =
+        IF (
+            [Can See Profit],
+            SUMX ( 'Order Lines', 'Order Lines'[quantity] * 'Order Lines'[unit_cost] )
+        )
+
+    MEASURE '_Measures'[Gross Profit] =
+        IF ( [Can See Profit], [Revenue] - [Product Cost] )
+
+    MEASURE '_Measures'[Contribution Profit] =
+        IF (
+            [Can See Profit],
+            [Gross Profit] - [Refunds] + [Recovered Cost] - [Shipping Cost] - [Payment Fees]
+        )
+
+    MEASURE '_Measures'[Net Profit] =
+        IF (
+            [Can See Profit]
+                && NOT ( ISCROSSFILTERED ( 'Product' ) || ISCROSSFILTERED ( 'Customer' ) ),
+            [Contribution Profit] - [Ad Spend]
+        )
+
+    MEASURE '_Measures'[Profit Walk] =
+        IF (
+            [Can See Profit],
+            SWITCH (
+                SELECTEDVALUE ( 'Profit Steps'[Step] ),
+                "Revenue", [Revenue],
+                "Product cost", - [Product Cost],
+                "Refunds (net)", - ( [Refunds] - [Recovered Cost] ),
+                "Shipping", - [Shipping Cost],
+                "Payment fees", - [Payment Fees],
+                "Ad spend", - [Ad Spend]
+            )
+        )
+
+// Totals must be unchanged: 4,101,296.29 | 4,373,395.32 | 3,044,702.30 | 1,527,508.00
+EVALUATE
+ROW (
+    "Can See Profit", [Can See Profit],
+    "Product Cost", [Product Cost],
+    "Gross Profit", [Gross Profit],
+    "Contribution Profit", [Contribution Profit],
+    "Net Profit", [Net Profit]
+)

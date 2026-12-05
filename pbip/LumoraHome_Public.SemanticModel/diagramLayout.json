@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 343.8316363732946,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2189.85939692803,
+            "y": 379.19382533356759
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "61f43ea2-b0a2-481c-a94b-173a31318456",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1505.6874177726563,
+            "y": 790.15687508244275
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "9aed8524-ff81-45a8-9b53-a7f5e8513e11",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 541.85067811591762,
+            "y": 564.03579308491317
+          },
+          "nodeIndex": "Campaign",
+          "nodeLineageTag": "a7f115cf-9ddd-46ca-9c0e-d823c5dc85e6",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1427.2291332260261,
+            "y": 190.95868630988528
+          },
+          "nodeIndex": "Channel",
+          "nodeLineageTag": "1518429b-a9ea-4b8c-9adc-8b6123946418",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 374.47193127533967,
+            "y": 955.35004979601479
+          },
+          "nodeIndex": "Country",
+          "nodeLineageTag": "fc6e3b9c-0ac7-46cf-bad9-2ac17fb0827a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1594.3383302168966,
+            "y": 479.95471270724585
+          },
+          "nodeIndex": "Customer",
+          "nodeLineageTag": "e79c4d3c-511a-4e21-bc84-6fb9b43fc5c0",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 577.13456145517227,
+            "y": 0
+          },
+          "nodeIndex": "Product",
+          "nodeLineageTag": "2fc954be-879b-4fbc-943b-fc23c537a978",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 886.9994183049007,
+            "y": 395.798816637192
+          },
+          "nodeIndex": "Returns",
+          "nodeLineageTag": "7f4d20f3-b887-47b8-b39e-e8c6c3181398",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 752.67455363572435,
+            "y": 1018.4212087529174
+          },
+          "nodeIndex": "Sessions",
+          "nodeLineageTag": "de9747f0-6bc2-4e0f-ab13-9239e3b41b60",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1165.5185127665641,
+            "y": 848.555517363594
+          },
+          "nodeIndex": "Ad Spend",
+          "nodeLineageTag": "247b197b-8e5e-4b42-ba4a-0a9b8e80b833",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1139.3100370621378,
+            "y": 0
+          },
+          "nodeIndex": "Order Lines",
+          "nodeLineageTag": "6e320fea-c20d-4970-b6dd-d31399af6fb1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 2200.3632085108,
+            "y": 755.771943895954
+          },
+          "nodeIndex": "Profit Steps",
+          "nodeLineageTag": "f05b7340-6aea-46a1-8c83-9366524c42c1",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 2199.7634706214285,
+            "y": 527.1016277857608
+          },
+          "nodeIndex": "Profit Access",
+          "nodeLineageTag": "639b27ba-43c8-454c-94e3-6755f5c9a781",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 44.905697313104085,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

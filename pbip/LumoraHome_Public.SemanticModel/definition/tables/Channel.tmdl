@@ -1,0 +1,40 @@
+/// Marketing channels: Meta Ads and Google Ads (Paid); Organic Search, Email and Direct (Unpaid). There are no other channels.
+table Channel
+	lineageTag: 1518429b-a9ea-4b8c-9adc-8b6123946418
+
+	column channel_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d7dd823-a27b-47d9-b080-b89167078478
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_name
+		dataType: string
+		lineageTag: 8adbb367-6a3e-4adb-9160-840a719c09de
+		summarizeBy: none
+		sourceColumn: channel_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_type
+		dataType: string
+		lineageTag: 4028ea06-939e-48fe-bca8-d5ce31c2c0ca
+		summarizeBy: none
+		sourceColumn: channel_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Channel = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-1.pooler.supabase.com:5432", "postgres"),
+				    lumora_dim_channel = Source{[Schema="lumora",Item="dim_channel"]}[Data]
+				in
+				    lumora_dim_channel
+
+	annotation PBI_ResultType = Table
+

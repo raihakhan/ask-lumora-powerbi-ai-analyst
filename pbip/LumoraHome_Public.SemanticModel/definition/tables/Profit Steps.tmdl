@@ -1,0 +1,42 @@
+/// Helper table for the profit waterfall chart. Not business data; do not use it to answer questions.
+table 'Profit Steps'
+	lineageTag: f05b7340-6aea-46a1-8c83-9366524c42c1
+
+	column Step
+		lineageTag: b3563b35-cec1-4e09-9f8f-37d0d465ceea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Step]
+		sortByColumn: 'Step Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Step Order'
+		isHidden
+		formatString: 0
+		lineageTag: c4e2f5cb-6c6d-4a7b-b104-0ec6fee6dead
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Step Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Profit Steps' = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Step", STRING,
+				    "Step Order", INTEGER,
+				    {
+				        { "Revenue", 1 },
+				        { "Product cost", 2 },
+				        { "Refunds (net)", 3 },
+				        { "Shipping", 4 },
+				        { "Payment fees", 5 },
+				        { "Ad spend", 6 }
+				    }
+				)
+
+	annotation PBI_Id = c81574023af5488ebc7eb6ca27aef817
+

@@ -1,0 +1,194 @@
+/// One row per product line in an order (fact table). Order date is order_date. Revenue, costs and fees are per line. campaign_id is blank for orders that did not come from a paid campaign (Organic Search, Email, Direct).
+table 'Order Lines'
+	lineageTag: 6e320fea-c20d-4970-b6dd-d31399af6fb1
+
+	column order_line_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 26963c42-7573-4ab5-ac39-0406c5d026be
+		summarizeBy: sum
+		sourceColumn: order_line_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a3c43426-bcb5-47af-9145-3a45e960f5ee
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date the order was placed.
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bcd21e25-dc0e-40f6-82bf-9f95da22cf4d
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 54f0fca4-fd4b-4296-866a-72314a020a31
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 502f05f3-9966-403a-a44a-62168c01d2db
+		summarizeBy: none
+		sourceColumn: product_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column channel_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: de161d27-fb25-4b7c-a0fd-d5467c37cfaa
+		summarizeBy: none
+		sourceColumn: channel_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Paid campaign that brought the order. Blank for unpaid channels (Organic Search, Email, Direct).
+	column campaign_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 341f2c5b-cd85-4218-a95c-b603c46bcc88
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 096a1309-73ea-43ce-a82e-128eb660cc24
+		summarizeBy: none
+		sourceColumn: country_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 46fc6ec6-0e5c-4084-aedd-ac1dfdf1a90c
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Price per unit before discount.
+	column unit_price
+		dataType: double
+		lineageTag: f3eac161-6b8a-40c7-8e0d-269cb368b5fa
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Discount on the whole line, in dollars.
+	column discount_amount
+		dataType: double
+		lineageTag: 1156903b-e8f8-4029-af15-4fc78f9ed0a9
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Product cost per unit.
+	column unit_cost
+		dataType: double
+		lineageTag: e29e4f32-fe5a-4987-9e9b-36a99968a347
+		summarizeBy: sum
+		sourceColumn: unit_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shipping_cost
+		dataType: double
+		lineageTag: 74d88832-1e47-4703-9cab-caee97097370
+		summarizeBy: sum
+		sourceColumn: shipping_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_fee
+		dataType: double
+		lineageTag: 73e7cae7-fd57-4027-a1a1-2495f6f9e614
+		summarizeBy: sum
+		sourceColumn: payment_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// 1 if this line belongs to the customer's first order, else 0.
+	column is_first_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 4105f57c-0197-4c5d-98a4-4d29b40d76af
+		summarizeBy: sum
+		sourceColumn: is_first_order
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Months between this order and the customer's first order (0 = first month). For cohort analysis.
+	column months_since_first_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d86606e-1d20-4107-9225-0516f7e3b6b1
+		summarizeBy: none
+		sourceColumn: months_since_first_order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Order Lines' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-1.pooler.supabase.com:5432", "postgres"),
+				    lumora_fact_order_lines = Source{[Schema="lumora",Item="fact_order_lines"]}[Data]
+				in
+				    lumora_fact_order_lines
+
+	annotation PBI_ResultType = Table
+

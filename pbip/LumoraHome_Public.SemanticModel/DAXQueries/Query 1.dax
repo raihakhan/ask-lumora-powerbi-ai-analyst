@@ -1,0 +1,234 @@
+// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
+// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
+// Lumora Home: all DAX measures.
+// How to use: Power BI Desktop -> DAX query view -> paste this whole file -> Run.
+// Then click "Update model with changes" to add every measure to the _Measures table.
+// The EVALUATE at the bottom returns one row of totals to compare with docs/reference-totals.md.
+
+DEFINE
+
+    // ------------------------------------------------------------------ Sales
+    MEASURE '_Measures'[Gross Sales] =
+        SUMX ( 'Order Lines', 'Order Lines'[quantity] * 'Order Lines'[unit_price] )
+
+    MEASURE '_Measures'[Discounts] = SUM ( 'Order Lines'[discount_amount] )
+
+    // Revenue after discounts, before refunds
+    MEASURE '_Measures'[Revenue] = [Gross Sales] - [Discounts]
+
+    MEASURE '_Measures'[Orders] = DISTINCTCOUNT ( 'Order Lines'[order_id] )
+
+    MEASURE '_Measures'[Units Sold] = SUM ( 'Order Lines'[quantity] )
+
+    MEASURE '_Measures'[Average Order Value] = DIVIDE ( [Revenue], [Orders] )
+
+    MEASURE '_Measures'[Discount %] = DIVIDE ( [Discounts], [Gross Sales] )
+
+    // ------------------------------------------------------------------ Profit
+    MEASURE '_Measures'[Product Cost] =
+        SUMX ( 'Order Lines', 'Order Lines'[quantity] * 'Order Lines'[unit_cost] )
+
+    MEASURE '_Measures'[Gross Profit] = [Revenue] - [Product Cost]
+
+    MEASURE '_Measures'[Gross Margin %] = DIVIDE ( [Gross Profit], [Revenue] )
+
+    // Refunds are counted on the date of the return, not the date of the order
+    MEASURE '_Measures'[Refunds] = SUM ( 'Returns'[refund_amount] )
+
+    // Cost recovered when a returned item goes back into stock
+    MEASURE '_Measures'[Recovered Cost] =
+        SUMX (
+            FILTER ( 'Returns', 'Returns'[is_restocked] = 1 ),
+            'Returns'[returned_quantity] * RELATED ( 'Product'[standard_cost] )
+        )
+
+    MEASURE '_Measures'[Shipping Cost] = SUM ( 'Order Lines'[shipping_cost] )
+
+    MEASURE '_Measures'[Payment Fees] = SUM ( 'Order Lines'[payment_fee] )
+
+    // Profit before advertising. Safe to slice by product and customer.
+    MEASURE '_Measures'[Contribution Profit] =
+        [Gross Profit] - [Refunds] + [Recovered Cost] - [Shipping Cost] - [Payment Fees]
+
+    MEASURE '_Measures'[Contribution Margin %] = DIVIDE ( [Contribution Profit], [Revenue] )
+
+    MEASURE '_Measures'[Ad Spend] = SUM ( 'Ad Spend'[spend] )
+
+    // Ad spend exists by date, campaign, channel and country only.
+    // It cannot be split by product or customer, so Net Profit shows blank there
+    // instead of a misleading number.
+    MEASURE '_Measures'[Net Profit] =
+        IF (
+            ISCROSSFILTERED ( 'Product' ) || ISCROSSFILTERED ( 'Customer' ),
+            BLANK (),
+            [Contribution Profit] - [Ad Spend]
+        )
+
+    MEASURE '_Measures'[Net Margin %] = DIVIDE ( [Net Profit], [Revenue] )
+
+    // ------------------------------------------------------------------ Marketing
+    MEASURE '_Measures'[Impressions] = SUM ( 'Ad Spend'[impressions] )
+
+    MEASURE '_Measures'[Clicks] = SUM ( 'Ad Spend'[clicks] )
+
+    MEASURE '_Measures'[CTR] = DIVIDE ( [Clicks], [Impressions] )
+
+    MEASURE '_Measures'[CPC] = DIVIDE ( [Ad Spend], [Clicks] )
+
+    // Revenue and orders from orders that came through a paid campaign
+    MEASURE '_Measures'[Paid Revenue] =
+        CALCULATE ( [Revenue], NOT ISBLANK ( 'Order Lines'[campaign_id] ) )
+
+    MEASURE '_Measures'[Paid Orders] =
+        CALCULATE ( [Orders], NOT ISBLANK ( 'Order Lines'[campaign_id] ) )
+
+    MEASURE '_Measures'[ROAS] = DIVIDE ( [Paid Revenue], [Ad Spend] )
+
+    // Cost per paid order
+    MEASURE '_Measures'[CPA] = DIVIDE ( [Ad Spend], [Paid Orders] )
+
+    // All revenue divided by all ad spend (blended efficiency)
+    MEASURE '_Measures'[Blended ROAS] = DIVIDE ( [Revenue], [Ad Spend] )
+
+    MEASURE '_Measures'[Sessions] = SUM ( 'Sessions'[sessions] )
+
+    MEASURE '_Measures'[Conversion Rate] = DIVIDE ( [Orders], [Sessions] )
+
+    // ------------------------------------------------------------------ Returns
+    MEASURE '_Measures'[Returned Units] = SUM ( 'Returns'[returned_quantity] )
+
+    MEASURE '_Measures'[Return Rate %] = DIVIDE ( [Returned Units], [Units Sold] )
+
+    MEASURE '_Measures'[Refund Rate %] = DIVIDE ( [Refunds], [Revenue] )
+
+    // ------------------------------------------------------------------ Customers
+    MEASURE '_Measures'[Customers] = DISTINCTCOUNT ( 'Order Lines'[customer_id] )
+
+    // A customer is new once, on their first order. The first order's channel gets the credit.
+    MEASURE '_Measures'[New Customers] =
+        CALCULATE (
+            DISTINCTCOUNT ( 'Order Lines'[customer_id] ),
+            'Order Lines'[is_first_order] = 1
+        )
+
+    MEASURE '_Measures'[Returning Customers] = [Customers] - [New Customers]
+
+    MEASURE '_Measures'[Returning Customer %] = DIVIDE ( [Returning Customers], [Customers] )
+
+    MEASURE '_Measures'[New Customer Revenue] =
+        CALCULATE ( [Revenue], 'Order Lines'[is_first_order] = 1 )
+
+    MEASURE '_Measures'[Returning Customer Revenue] = [Revenue] - [New Customer Revenue]
+
+    MEASURE '_Measures'[Paid New Customers] =
+        CALCULATE ( [New Customers], NOT ISBLANK ( 'Order Lines'[campaign_id] ) )
+
+    // Customer acquisition cost
+    MEASURE '_Measures'[CAC] = DIVIDE ( [Ad Spend], [Paid New Customers] )
+
+    // Average revenue per customer over the whole history, ignoring the date slicer
+    MEASURE '_Measures'[Customer Lifetime Value] =
+        DIVIDE (
+            CALCULATE ( [Revenue], REMOVEFILTERS ( 'Date' ) ),
+            CALCULATE ( [Customers], REMOVEFILTERS ( 'Date' ) )
+        )
+
+    // Cohort matrix: rows = Customer[cohort_month], columns = Order Lines[months_since_first_order]
+    MEASURE '_Measures'[Cohort Size] =
+        CALCULATE (
+            DISTINCTCOUNT ( 'Order Lines'[customer_id] ),
+            'Order Lines'[months_since_first_order] = 0,
+            REMOVEFILTERS ( 'Date' )
+        )
+
+    MEASURE '_Measures'[Cohort Active Customers] =
+        CALCULATE ( DISTINCTCOUNT ( 'Order Lines'[customer_id] ), REMOVEFILTERS ( 'Date' ) )
+
+    MEASURE '_Measures'[Cohort Retention %] =
+        DIVIDE ( [Cohort Active Customers], [Cohort Size] )
+
+    // ------------------------------------------------------------------ Time comparison
+    // PP = the previous period of the same length as the dates selected
+    MEASURE '_Measures'[Revenue PP] =
+        VAR DaysInPeriod = COUNTROWS ( 'Date' )
+        RETURN CALCULATE ( [Revenue], DATEADD ( 'Date'[date], -DaysInPeriod, DAY ) )
+
+    MEASURE '_Measures'[Revenue vs PP %] =
+        VAR Prev = [Revenue PP]
+        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Revenue] - Prev, Prev ) )
+
+    MEASURE '_Measures'[Net Profit PP] =
+        VAR DaysInPeriod = COUNTROWS ( 'Date' )
+        RETURN CALCULATE ( [Net Profit], DATEADD ( 'Date'[date], -DaysInPeriod, DAY ) )
+
+    MEASURE '_Measures'[Net Profit vs PP %] =
+        VAR Prev = [Net Profit PP]
+        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Net Profit] - Prev, ABS ( Prev ) ) )
+
+    MEASURE '_Measures'[Orders PP] =
+        VAR DaysInPeriod = COUNTROWS ( 'Date' )
+        RETURN CALCULATE ( [Orders], DATEADD ( 'Date'[date], -DaysInPeriod, DAY ) )
+
+    MEASURE '_Measures'[Orders vs PP %] =
+        VAR Prev = [Orders PP]
+        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Orders] - Prev, Prev ) )
+
+    MEASURE '_Measures'[AOV PP] =
+        VAR DaysInPeriod = COUNTROWS ( 'Date' )
+        RETURN CALCULATE ( [Average Order Value], DATEADD ( 'Date'[date], -DaysInPeriod, DAY ) )
+
+    MEASURE '_Measures'[AOV vs PP %] =
+        VAR Prev = [AOV PP]
+        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Average Order Value] - Prev, Prev ) )
+
+    MEASURE '_Measures'[Ad Spend PP] =
+        VAR DaysInPeriod = COUNTROWS ( 'Date' )
+        RETURN CALCULATE ( [Ad Spend], DATEADD ( 'Date'[date], -DaysInPeriod, DAY ) )
+
+    MEASURE '_Measures'[Ad Spend vs PP %] =
+        VAR Prev = [Ad Spend PP]
+        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Ad Spend] - Prev, Prev ) )
+
+    // PY = the same dates one year earlier. Blank when there is no data a year back.
+    MEASURE '_Measures'[Revenue PY] =
+        CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Date'[date] ) )
+
+    MEASURE '_Measures'[Revenue YoY %] =
+        VAR Prev = [Revenue PY]
+        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Revenue] - Prev, Prev ) )
+
+    MEASURE '_Measures'[Net Profit PY] =
+        CALCULATE ( [Net Profit], SAMEPERIODLASTYEAR ( 'Date'[date] ) )
+
+    MEASURE '_Measures'[Net Profit YoY %] =
+        VAR Prev = [Net Profit PY]
+        RETURN IF ( NOT ISBLANK ( Prev ), DIVIDE ( [Net Profit] - Prev, ABS ( Prev ) ) )
+
+    MEASURE '_Measures'[Revenue YTD] = TOTALYTD ( [Revenue], 'Date'[date] )
+
+// ---------------------------------------------------------------------- Check
+EVALUATE
+ROW (
+    "Gross Sales", [Gross Sales],
+    "Discounts", [Discounts],
+    "Revenue", [Revenue],
+    "Orders", [Orders],
+    "Units Sold", [Units Sold],
+    "Average Order Value", [Average Order Value],
+    "Product Cost", [Product Cost],
+    "Gross Profit", [Gross Profit],
+    "Refunds", [Refunds],
+    "Recovered Cost", [Recovered Cost],
+    "Shipping Cost", [Shipping Cost],
+    "Payment Fees", [Payment Fees],
+    "Contribution Profit", [Contribution Profit],
+    "Ad Spend", [Ad Spend],
+    "Net Profit", [Net Profit],
+    "Paid Revenue", [Paid Revenue],
+    "Paid Orders", [Paid Orders],
+    "ROAS", [ROAS],
+    "New Customers", [New Customers],
+    "Paid New Customers", [Paid New Customers],
+    "Sessions", [Sessions],
+    "Returned Units", [Returned Units]
+)

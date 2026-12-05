@@ -1,0 +1,108 @@
+/// One row per customer (30,748). customer_name is NOT unique (about 900 names are shared by many people). Group or rank customers by customer_id or Customer Label, never by name alone.
+table Customer
+	lineageTag: e79c4d3c-511a-4e21-bc84-6fb9b43fc5c0
+
+	/// Unique customer ID. Use this to identify or rank customers.
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 56369d69-18ee-4fd5-b942-e74f127e9b67
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Customer's name. NOT unique: many different customers share the same name. Do not group or rank by this column; use customer_id or Customer Label.
+	column customer_name
+		dataType: string
+		lineageTag: 6d2b8f2f-71f7-4e64-815e-2a1e248fb399
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e6826698-d36a-4cf5-86bc-5766d02cc94c
+		summarizeBy: sum
+		sourceColumn: country_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: b5074f10-a814-4f64-8655-666463e18b89
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date of the customer's first order.
+	column first_order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8eb7a200-3e61-4380-8a03-8a22cd1c6e13
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		variation Variation
+			isDefault
+			relationship: 42c99495-d005-4eea-b91e-9e69573f1eb7
+			defaultHierarchy: LocalDateTable_4961225a-4978-496d-9a53-74c0539dfcff.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column first_channel_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 23d6b5cb-f3af-4317-b278-7e4d40aa52f1
+		summarizeBy: sum
+		sourceColumn: first_channel_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country_code
+		dataType: string
+		lineageTag: 04ea8b53-e3ec-4ede-b394-f7a4c22687e9
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Month of the first order (YYYY-MM), used for cohort retention.
+	column cohort_month
+		dataType: string
+		lineageTag: b1748560-dd2f-4f21-b1c1-209ec7716579
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Channel of the customer's first order.
+	column first_channel_name
+		dataType: string
+		lineageTag: 23eea7c7-a836-4de8-9bf7-5bb44376a8d2
+		summarizeBy: none
+		sourceColumn: first_channel_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Unique customer label: name plus ID, for example 'Lily White (#123)'. Use this to group or rank customers.
+	column 'Customer Label' = Customer[customer_name] & " (#" & Customer[customer_id] & ")"
+		lineageTag: ac0ec944-a281-466a-a5a5-28cba4faeb0c
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("aws-1-ap-southeast-1.pooler.supabase.com:5432", "postgres"),
+				    lumora_dim_customer = Source{[Schema="lumora",Item="dim_customer"]}[Data]
+				in
+				    lumora_dim_customer
+
+	annotation PBI_ResultType = Table
+
