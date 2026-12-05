@@ -4,7 +4,7 @@ An AI agent answers business questions by querying a Power BI semantic model thr
 
 **Result (3 runs each):** correct answers rose from **81% to 96%** on the 40 test questions, and from **83% to 100%** on 20 unseen questions written before any fix.
 
-Synthetic data for a fictional online store (Lumora Home, from my [Power BI e-commerce dashboard](../project-1-ecommerce-ads-dashboard/README.md)).
+Synthetic data for a fictional online store (Lumora Home, from my Power BI e-commerce and ads profit dashboard).
 
 ## How it works
 
