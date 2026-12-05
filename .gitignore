@@ -6,6 +6,7 @@ results/mcp-audit/
 results/mcp-help*.txt
 results/**/A[0-9]*.json
 results/**/B[0-9]*.json
+results/**/C[0-9]*.json
 results/*/Q.json
 results/*.log
 results/*/run.log
